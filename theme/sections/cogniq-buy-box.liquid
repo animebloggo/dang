@@ -1,0 +1,606 @@
+{%- comment -%}
+  Buy box (v3). Self-contained, mobile-first, scoped to .cq-buy.
+
+  v3 adds a DESIGN PICKER: when a product has more variants than
+  `swatch_threshold`, variants render as an image swatch grid ("Choose your
+  design") instead of stacked bundle rows. Any variant whose title contains
+  `set_match` is pulled out and shown as a full-width bundle/upsell card
+  beneath the grid. Products with few variants keep the original row layout.
+
+  Subscribe & Save still appears automatically when Shopify Subscriptions
+  selling plans exist on the product.
+{%- endcomment -%}
+
+<style>
+  .cq-buy{
+    --pine:#1E4D45; --pine-deep:#143630; --ink:#22312D; --moss:#51685F; --line:#DCE4DA;
+    --gold:#D9930D; --gold-ink:#2A1F04; --gold-deep:#A9720A; --sage:#E8EFE7; --wash:#F6FAF6;
+    --sans:"Avenir Next",Avenir,"Segoe UI",-apple-system,"Helvetica Neue",Arial,sans-serif;
+    --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+    background:#F4F6F1; padding:clamp(18px,3vw,48px) 16px clamp(40px,6vw,72px); font-family:var(--sans); color:var(--ink);
+  }
+  .cq-buy *{box-sizing:border-box}
+  .cq-buy-in{max-width:1080px; margin:0 auto; display:grid; grid-template-columns:1fr; gap:clamp(16px,3vw,48px); align-items:start}
+  @media (min-width:900px){ .cq-buy-in{grid-template-columns:.92fr 1.08fr} .cq-buy-left{position:sticky; top:90px} }
+
+  /* gallery */
+  .cq-gallery{display:flex; flex-direction:column; gap:10px}
+  .cq-gallery-main{display:grid; grid-auto-flow:column; grid-auto-columns:100%; overflow-x:auto; scroll-snap-type:x mandatory; border:1px solid var(--line); border-radius:18px; background:#fff; scrollbar-width:none; -webkit-overflow-scrolling:touch}
+  .cq-gallery-main::-webkit-scrollbar{display:none}
+  .cq-gallery-slide{scroll-snap-align:center; display:grid; place-items:center; padding:clamp(16px,3vw,26px); aspect-ratio:1/1}
+  .cq-gallery-slide img{display:block; width:auto; max-width:100%; height:auto; max-height:100%; object-fit:contain}
+  .cq-gallery-thumbs{display:flex; gap:8px; overflow-x:auto; scrollbar-width:none; padding-bottom:2px}
+  .cq-gallery-thumbs::-webkit-scrollbar{display:none}
+  .cq-gallery-thumb{flex:none; width:58px; height:58px; border:2px solid var(--line); border-radius:10px; background:#fff; padding:4px; cursor:pointer; overflow:hidden; transition:border-color .15s ease}
+  .cq-gallery-thumb.on{border-color:var(--pine)}
+  .cq-gallery-thumb img{width:100%; height:100%; object-fit:contain}
+  .cq-buy-quote{display:none}
+  @media (min-width:900px){
+    .cq-buy-quote{display:block; margin:22px 4px 0; border-left:3px solid var(--gold); padding-left:16px; font-family:var(--serif); font-style:italic; font-size:17px; line-height:1.55; color:var(--moss)}
+    .cq-buy-quote b{display:block; margin-top:8px; font-family:var(--sans); font-style:normal; font-size:13px; font-weight:700; color:var(--ink)}
+    .cq-buy-quote :where(p){margin:0}
+  }
+
+  /* head */
+  .cq-buy-kicker{margin:0 0 6px; font-size:11.5px; font-weight:700; letter-spacing:.16em; text-transform:uppercase; color:var(--gold-deep)}
+  .cq-buy-title{margin:0; font-family:var(--serif); font-weight:600; line-height:1.12; font-size:clamp(24px,5.4vw,32px); text-wrap:balance}
+  .cq-buy-rating{display:inline-flex; align-items:center; gap:4px 8px; flex-wrap:wrap; margin:12px 0 0; padding:6px 12px; background:var(--sage); border:1px solid #C7DDCB; border-radius:10px; font-size:13px; font-weight:600; color:var(--ink); text-decoration:none; transition:background .15s ease}
+  .cq-buy-rating:hover{background:#DCEBDD}
+  .cq-buy-rating .cq-buy-score{font-weight:800; font-size:13.5px}
+  .cq-buy-rating .cq-buy-rev{color:var(--moss); text-decoration:underline; text-underline-offset:2px; font-size:12.5px; white-space:nowrap}
+  .cq-buy-stars{color:var(--gold); font-size:13.5px; letter-spacing:.5px}
+  .cq-buy-desc{margin:12px 0 0; font-size:14.5px; line-height:1.55; color:var(--moss); max-width:46ch}
+  .cq-buy-desc :where(p){margin:0}
+
+  .cq-plan-label{margin:18px 0 8px; font-size:11px; font-weight:800; letter-spacing:.13em; text-transform:uppercase; color:var(--moss); display:flex; align-items:baseline; gap:8px; flex-wrap:wrap}
+  .cq-plan-label .cq-plan-sel{font-weight:700; letter-spacing:.02em; text-transform:none; font-size:13.5px; color:var(--ink)}
+  .cq-toggle{display:grid; grid-template-columns:1fr 1fr; background:#fff; border:1px solid var(--line); border-radius:11px; padding:4px}
+  .cq-toggle button{border:0; background:transparent; border-radius:8px; padding:9px 6px; font-family:var(--sans); font-size:13.5px; font-weight:700; color:var(--moss); cursor:pointer; line-height:1.25}
+  .cq-toggle button small{display:block; font-size:11px; font-weight:600}
+  .cq-toggle button.on{background:var(--pine); color:#fff}
+
+  /* offer callout */
+  .cq-tv{display:flex; align-items:center; gap:12px; margin:18px 0 2px; padding:12px 14px; border-radius:12px; background:linear-gradient(180deg,#1E4D45,#143630); border:1px solid rgba(217,147,13,.55); box-shadow:0 8px 22px rgba(20,54,48,.14)}
+  .cq-tv-ic{flex:none; width:36px; height:36px; border-radius:9px; display:grid; place-items:center; background:rgba(217,147,13,.16); color:var(--gold)}
+  .cq-tv-ic svg{width:21px; height:21px}
+  .cq-tv-txt{min-width:0; color:#EDF3EE}
+  .cq-tv-tag{display:inline-block; font-size:9.5px; font-weight:800; letter-spacing:.15em; text-transform:uppercase; color:#F0C869; margin-bottom:2px}
+  .cq-tv-txt b{display:block; font-size:14.5px; font-weight:800; line-height:1.25; color:#fff}
+  .cq-tv-txt small{display:block; font-size:12px; color:#B9CFC2; line-height:1.35; margin-top:2px}
+
+  /* ---------- design swatch grid ---------- */
+  .gs-swatches{display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-top:4px}
+  @media (min-width:480px){ .gs-swatches{grid-template-columns:repeat(4,1fr); gap:10px} }
+  @media (min-width:900px){ .gs-swatches{grid-template-columns:repeat(5,1fr)} }
+  .gs-sw{position:relative; display:block; border:2px solid var(--line); border-radius:12px; background:#fff; padding:6px 5px 7px; cursor:pointer; text-align:center; transition:border-color .14s ease, box-shadow .14s ease, transform .14s ease}
+  .gs-sw:hover{border-color:#B9CDBB; transform:translateY(-1px)}
+  .gs-sw.sel{border-color:var(--pine); box-shadow:0 0 0 1px var(--pine), 0 6px 16px rgba(20,54,48,.14)}
+  .gs-sw input{position:absolute; opacity:0; width:1px; height:1px}
+  .gs-sw-img{display:block; width:100%; aspect-ratio:1; border-radius:8px; overflow:hidden; background:var(--wash)}
+  .gs-sw-img img{width:100%; height:100%; object-fit:cover; display:block}
+  .gs-sw-name{display:block; margin-top:5px; font-size:11px; font-weight:700; line-height:1.25; color:var(--ink); overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+  .gs-sw.sel .gs-sw-name{color:var(--pine)}
+  .gs-sw-tick{position:absolute; top:5px; right:5px; width:19px; height:19px; border-radius:50%; background:var(--pine); color:#fff; display:none; place-items:center; font-size:12px; font-weight:800; line-height:1}
+  .gs-sw.sel .gs-sw-tick{display:grid}
+  .gs-sw input:focus-visible + .gs-sw-img{outline:3px solid var(--pine); outline-offset:2px}
+
+  /* ---------- bundle / set upsell card ---------- */
+  .gs-set{position:relative; display:block; margin-top:12px; border:2px solid var(--gold); border-radius:14px; background:linear-gradient(180deg,#FFFDF6,#FBF3DC); padding:14px 15px; cursor:pointer; transition:box-shadow .14s ease}
+  .gs-set.sel{box-shadow:0 0 0 1px var(--gold), 0 10px 24px rgba(217,147,13,.22)}
+  .gs-set input{position:absolute; opacity:0; width:1px; height:1px}
+  .gs-set-badge{position:absolute; top:-10px; left:14px; background:var(--gold); color:var(--gold-ink); font-size:10px; font-weight:800; letter-spacing:.06em; text-transform:uppercase; padding:3px 10px; border-radius:999px}
+  .gs-set-row{display:flex; align-items:center; gap:12px}
+  .gs-set-thumb{flex:none; width:62px; height:62px; border-radius:10px; overflow:hidden; background:#fff; border:1px solid #EAD9AC}
+  .gs-set-thumb img{width:100%; height:100%; object-fit:cover; display:block}
+  .gs-set-txt{min-width:0; flex:1}
+  .gs-set-txt b{display:block; font-size:15px; font-weight:800; line-height:1.25}
+  .gs-set-txt small{display:block; font-size:12.5px; color:var(--moss); margin-top:2px; line-height:1.35}
+  .gs-set-price{text-align:right; flex:none}
+  .gs-set-price b{display:block; font-size:16.5px; font-variant-numeric:tabular-nums; white-space:nowrap}
+  .gs-set-price s{display:block; font-size:12px; color:var(--moss); white-space:nowrap}
+  .gs-radio{width:19px; height:19px; border:2px solid #D8C68F; border-radius:50%; flex:none; display:grid; place-items:center}
+  .gs-set.sel .gs-radio{border-color:var(--gold-deep)}
+  .gs-set.sel .gs-radio::after{content:""; width:9px; height:9px; border-radius:50%; background:var(--gold-deep)}
+
+  /* ---------- classic bundle rows (few-variant products) ---------- */
+  .cq-bundles{display:grid; gap:10px; margin-top:14px}
+  .cq-bundle{display:block; position:relative; border:2px solid var(--line); border-radius:12px; padding:12px 14px; cursor:pointer; background:#fff}
+  .cq-bundle.sel{border-color:var(--pine); background:var(--wash); box-shadow:0 0 0 1px var(--pine)}
+  .cq-bundle input{position:absolute; opacity:0}
+  .cq-bundle-badge{position:absolute; top:-9px; right:10px; background:var(--gold); color:var(--gold-ink); font-size:10px; font-weight:800; letter-spacing:.05em; text-transform:uppercase; padding:3px 9px; border-radius:999px}
+  .cq-bundle-badge.quiet{background:var(--sage); color:var(--pine)}
+  .cq-bundle-row{display:flex; align-items:center; gap:11px}
+  .cq-radio{width:19px; height:19px; border:2px solid var(--line); border-radius:50%; flex:none; display:grid; place-items:center}
+  .cq-bundle.sel .cq-radio{border-color:var(--pine)}
+  .cq-bundle.sel .cq-radio::after{content:""; width:9px; height:9px; border-radius:50%; background:var(--pine)}
+  .cq-bundle-name b{display:block; font-size:15.5px}
+  .cq-bundle-name small{display:block; font-size:12px; color:var(--moss); margin-top:1px}
+  .cq-bundle-price{margin-left:auto; text-align:right}
+  .cq-bundle-price b{display:block; font-size:15.5px; font-variant-numeric:tabular-nums; white-space:nowrap}
+  .cq-bundle-price small{display:block; font-size:11.5px; color:var(--moss); white-space:nowrap}
+
+  /* ---------- price panel ---------- */
+  .gs-pricebar{display:flex; align-items:baseline; gap:10px; flex-wrap:wrap; margin-top:16px; padding-top:14px; border-top:1px dashed var(--line)}
+  .gs-price-now{font-family:var(--serif); font-weight:700; font-size:clamp(26px,6vw,32px); line-height:1; font-variant-numeric:tabular-nums}
+  .gs-price-was{font-size:15px; color:var(--moss); text-decoration:line-through}
+  .gs-price-save{background:#FBE7E4; color:#B0392C; border:1px solid #F2C9C2; font-size:11.5px; font-weight:800; letter-spacing:.04em; text-transform:uppercase; padding:4px 10px; border-radius:999px}
+
+  .cq-buy-cta{display:flex; width:100%; align-items:center; justify-content:center; gap:8px; margin-top:14px; background:var(--gold); color:var(--gold-ink); border:0; border-radius:11px; padding:13px 18px; font-family:var(--sans); font-size:16.5px; font-weight:800; letter-spacing:.01em; cursor:pointer; transition:background .15s ease}
+  .cq-buy-cta:hover{background:#C4840A}
+  .cq-buy-cta[disabled]{opacity:.6; cursor:default}
+  .cq-buy-guarantee{margin:12px 0 0; text-align:center; font-size:13px; color:var(--moss)}
+  .cq-buy-guarantee :where(p){margin:0}
+
+  .cq-buy-phone{display:flex; gap:10px; align-items:flex-start; background:var(--sage); border-radius:11px; padding:12px 14px; margin-top:14px; font-size:13px; line-height:1.5; color:var(--ink)}
+  .cq-buy-phone svg{width:17px; height:17px; flex:none; margin-top:2px; color:var(--pine)}
+  .cq-buy-phone a{color:var(--pine); font-weight:800; white-space:nowrap; text-decoration:none}
+  .cq-buy-maker{display:flex; gap:9px; align-items:center; margin-top:12px; font-size:12.5px; color:var(--moss)}
+  .cq-buy-maker b{color:var(--ink)}
+  .cq-buy-maker a{color:var(--pine); font-weight:700}
+  .cq-founder-chip{width:32px; height:32px; border-radius:50%; flex:none; background:var(--pine) center/cover no-repeat; box-shadow:0 0 0 1.5px var(--gold)}
+  .cq-perks{list-style:none; margin:14px 0 0; padding:12px 0 0; border-top:1px dashed var(--line); display:grid; gap:6px}
+  .cq-perks li{display:flex; gap:8px; align-items:baseline; font-size:12.5px; color:var(--moss)}
+  .cq-perks li::before{content:"✓"; color:var(--pine); font-weight:800; flex:none}
+  .cq-pays{display:flex; flex-wrap:wrap; gap:6px; margin-top:14px}
+  .cq-pay{border:1px solid var(--line); border-radius:5px; font-size:9.5px; font-weight:800; letter-spacing:.04em; padding:4px 8px; color:var(--moss); background:#fff}
+
+  /* sticky bar */
+  .cq-sticky{
+    --pine:#1E4D45; --ink:#22312D; --moss:#51685F; --line:#DCE4DA; --gold:#D9930D; --gold-ink:#2A1F04;
+    --sans:"Avenir Next",Avenir,"Segoe UI",-apple-system,"Helvetica Neue",Arial,sans-serif;
+    position:fixed; left:0; right:0; bottom:0; z-index:120; background:#fff; border-top:1px solid var(--line); box-shadow:0 -8px 26px rgba(20,54,48,.14); transform:translateY(110%); transition:transform .25s ease; font-family:var(--sans)}
+  .cq-sticky.show{transform:none}
+  .cq-sticky-in{max-width:1080px; margin:0 auto; display:flex; align-items:center; gap:10px; padding:11px max(16px, env(safe-area-inset-right)) calc(13px + env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left))}
+  .cq-sticky-price b{display:block; font-size:16.5px; font-variant-numeric:tabular-nums; color:var(--ink); white-space:nowrap}
+  .cq-sticky-price small{display:block; font-size:11px; color:var(--moss); white-space:nowrap; max-width:34vw; overflow:hidden; text-overflow:ellipsis}
+  .cq-sticky-call{display:grid; place-items:center; width:44px; height:44px; margin-left:auto; border:2px solid var(--pine); border-radius:10px; color:var(--pine); flex:none}
+  .cq-sticky-call svg{width:18px; height:18px}
+  .cq-sticky-add{flex:1; max-width:230px; background:var(--gold); color:var(--gold-ink); border:0; border-radius:10px; padding:12px 14px; font-size:15px; font-weight:800; letter-spacing:.01em; cursor:pointer}
+  @media (max-width:379px){ .cq-sticky-call{display:none} }
+  @media (prefers-reduced-motion:reduce){ .cq-sticky{transition:none} .gs-sw{transition:none} }
+</style>
+
+{%- liquid
+  assign set_kw = section.settings.set_match | default: 'Set'
+  assign threshold = section.settings.swatch_threshold | default: 6
+  assign use_swatches = false
+  if product.variants.size > threshold
+    assign use_swatches = true
+  endif
+  assign has_plans = false
+  if product.selling_plan_groups.size > 0 and section.settings.show_subscribe
+    assign has_plans = true
+  endif
+  assign tel = section.settings.phone | replace: '-','' | replace: ' ','' | replace: '(','' | replace: ')',''
+  assign default_index = 1
+  unless use_swatches
+    if product.variants.size >= 3
+      assign default_index = 2
+    endif
+  endunless
+-%}
+
+<section class="cq-buy" id="buy" data-cq-buy data-default-plan="{% if has_plans %}sub{% else %}onetime{% endif %}">
+  <div class="cq-buy-in">
+    <div class="cq-buy-left">
+      {%- assign gimgs = product.images -%}
+      <div class="cq-gallery" data-gallery>
+        <div class="cq-gallery-main" data-gallery-track>
+          {%- if gimgs.size > 0 -%}
+            {%- for image in gimgs -%}
+              <div class="cq-gallery-slide" data-slide>{{ image | image_url: width: 900 | image_tag: loading: forloop.first, widths: '400,600,900', alt: image.alt | default: product.title }}</div>
+            {%- endfor -%}
+          {%- elsif section.settings.image != blank -%}
+            <div class="cq-gallery-slide" data-slide>{{ section.settings.image | image_url: width: 900 | image_tag: loading: 'eager', widths: '400,600,900', alt: product.title }}</div>
+          {%- endif -%}
+        </div>
+        {%- if gimgs.size > 1 -%}
+        <div class="cq-gallery-thumbs" data-gallery-thumbs>
+          {%- for image in gimgs -%}
+            <button class="cq-gallery-thumb{% if forloop.first %} on{% endif %}" type="button" data-thumb="{{ forloop.index0 }}" aria-label="View image {{ forloop.index }}">{{ image | image_url: width: 140 | image_tag: loading: 'lazy', alt: '' }}</button>
+          {%- endfor -%}
+        </div>
+        {%- endif -%}
+      </div>
+      {%- if section.settings.quote != blank -%}
+      <blockquote class="cq-buy-quote">{{ section.settings.quote }}
+        {%- if section.settings.quote_by != blank %}<b>{{ section.settings.quote_by | escape }}</b>{% endif -%}
+      </blockquote>
+      {%- endif -%}
+    </div>
+
+    <div class="cq-buy-box">
+      {%- if section.settings.kicker != blank -%}<p class="cq-buy-kicker">{{ section.settings.kicker | escape }}</p>{%- endif -%}
+      <h1 class="cq-buy-title">{{ product.title | escape }}</h1>
+      {%- if section.settings.rating_text != blank -%}
+      {%- assign rparts = section.settings.rating_text | split: '·' -%}
+      <a class="cq-buy-rating" href="#reviews" aria-label="{{ section.settings.rating_text | escape }}"><span class="cq-buy-stars" aria-hidden="true">★★★★★</span><span class="cq-buy-score">{{ rparts[0] | strip | escape }}</span>{%- if rparts.size > 1 -%}<span class="cq-buy-rev">{{ rparts[1] | strip | escape }}</span>{%- endif -%}</a>
+      {%- endif -%}
+      {%- if section.settings.subtitle != blank -%}<div class="cq-buy-desc">{{ section.settings.subtitle }}</div>{%- endif -%}
+
+      {%- if section.settings.tv_offer_enable and section.settings.tv_offer_title != blank -%}
+      <div class="cq-tv" role="note">
+        <span class="cq-tv-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 21s-7.2-4.6-7.2-9.6A4.3 4.3 0 0112 9.4a4.3 4.3 0 017.2 2c0 5-7.2 9.6-7.2 9.6z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></span>
+        <span class="cq-tv-txt">
+          {%- if section.settings.tv_offer_tag != blank -%}<span class="cq-tv-tag">{{ section.settings.tv_offer_tag | escape }}</span>{%- endif -%}
+          <b>{{ section.settings.tv_offer_title | escape }}</b>
+          {%- if section.settings.tv_offer_sub != blank -%}<small>{{ section.settings.tv_offer_sub | escape }}</small>{%- endif -%}
+        </span>
+      </div>
+      {%- endif -%}
+
+      {%- if has_plans -%}
+      <p class="cq-plan-label">Choose your plan</p>
+      <div class="cq-toggle" role="group" aria-label="Purchase type">
+        <button type="button" class="on" data-plan="sub" aria-pressed="true">Subscribe &amp; Save<small>{{ section.settings.sub_note | escape }}</small></button>
+        <button type="button" data-plan="onetime" aria-pressed="false">One-time<small>no commitment</small></button>
+      </div>
+      {%- endif -%}
+
+      {%- if use_swatches -%}
+        <p class="cq-plan-label" id="gs-picker-label">{{ section.settings.picker_label | default: 'Choose your design' | escape }} <span class="cq-plan-sel" data-sel-name></span></p>
+        <div class="gs-swatches" role="radiogroup" aria-labelledby="gs-picker-label">
+          {%- assign sw_i = 0 -%}
+          {%- for variant in product.variants -%}
+            {%- unless variant.title contains set_kw -%}
+              {%- assign sw_i = sw_i | plus: 1 -%}
+              {%- assign alloc = variant.selling_plan_allocations.first -%}
+              {%- assign save_pct = 0 -%}
+              {%- if variant.compare_at_price > variant.price -%}
+                {%- assign save_pct = variant.compare_at_price | minus: variant.price | times: 100 | divided_by: variant.compare_at_price -%}
+              {%- endif -%}
+              <label class="gs-sw{% if sw_i == 1 %} sel{% endif %}"
+                     data-opt
+                     data-variant="{{ variant.id }}"
+                     data-name="{{ variant.title | escape }}"
+                     data-money-onetime="{{ variant.price | money }}"
+                     data-compare="{% if variant.compare_at_price > variant.price %}{{ variant.compare_at_price | money }}{% endif %}"
+                     data-save="{% if save_pct > 0 %}{{ save_pct }}{% endif %}"
+                     {%- if alloc %} data-money-sub="{{ alloc.price | money }}" data-plan-id="{{ alloc.selling_plan.id }}"{% endif %}>
+                <input type="radio" name="cq-variant" value="{{ variant.id }}"{% if sw_i == 1 %} checked{% endif %}{% unless variant.available %} disabled{% endunless %}>
+                <span class="gs-sw-tick" aria-hidden="true">✓</span>
+                <span class="gs-sw-img">
+                  {%- if variant.image -%}{{ variant.image | image_url: width: 240 | image_tag: loading: 'lazy', widths: '120,180,240', alt: variant.title }}
+                  {%- elsif product.featured_image -%}{{ product.featured_image | image_url: width: 240 | image_tag: loading: 'lazy', alt: variant.title }}{%- endif -%}
+                </span>
+                <span class="gs-sw-name">{{ variant.title | escape }}</span>
+              </label>
+            {%- endunless -%}
+          {%- endfor -%}
+        </div>
+
+        {%- for variant in product.variants -%}
+          {%- if variant.title contains set_kw -%}
+            {%- assign alloc = variant.selling_plan_allocations.first -%}
+            {%- assign save_pct = 0 -%}
+            {%- if variant.compare_at_price > variant.price -%}
+              {%- assign save_pct = variant.compare_at_price | minus: variant.price | times: 100 | divided_by: variant.compare_at_price -%}
+            {%- endif -%}
+            <label class="gs-set"
+                   data-opt
+                   data-variant="{{ variant.id }}"
+                   data-name="{{ variant.title | escape }}"
+                   data-money-onetime="{{ variant.price | money }}"
+                   data-compare="{% if variant.compare_at_price > variant.price %}{{ variant.compare_at_price | money }}{% endif %}"
+                   data-save="{% if save_pct > 0 %}{{ save_pct }}{% endif %}"
+                   {%- if alloc %} data-money-sub="{{ alloc.price | money }}" data-plan-id="{{ alloc.selling_plan.id }}"{% endif %}>
+              <input type="radio" name="cq-variant" value="{{ variant.id }}"{% unless variant.available %} disabled{% endunless %}>
+              {%- if save_pct > 0 -%}<span class="gs-set-badge">Best value — save {{ save_pct }}%</span>{%- endif -%}
+              <span class="gs-set-row">
+                <span class="gs-radio" aria-hidden="true"></span>
+                {%- if variant.image -%}
+                <span class="gs-set-thumb">{{ variant.image | image_url: width: 180 | image_tag: loading: 'lazy', alt: variant.title }}</span>
+                {%- endif -%}
+                <span class="gs-set-txt">
+                  <b>{{ section.settings.set_title | default: 'Complete Set' | escape }}</b>
+                  <small>{{ section.settings.set_note | default: 'Every design in one box.' | escape }}</small>
+                </span>
+                <span class="gs-set-price">
+                  <b>{{ variant.price | money }}</b>
+                  {%- if variant.compare_at_price > variant.price -%}<s>{{ variant.compare_at_price | money }}</s>{%- endif -%}
+                </span>
+              </span>
+            </label>
+          {%- endif -%}
+        {%- endfor -%}
+
+      {%- else -%}
+        <p class="cq-plan-label">{{ section.settings.picker_label | default: 'Choose your option' | escape }}</p>
+        <div class="cq-bundles">
+          {%- for variant in product.variants -%}
+            {%- assign alloc = variant.selling_plan_allocations.first -%}
+            {%- assign badge = variant.metafields.custom.badge -%}
+            {%- assign save_pct = 0 -%}
+            {%- if variant.compare_at_price > variant.price -%}
+              {%- assign save_pct = variant.compare_at_price | minus: variant.price | times: 100 | divided_by: variant.compare_at_price -%}
+            {%- endif -%}
+            {%- if badge == blank and save_pct > 0 -%}
+              {%- assign badge = 'Save ' | append: save_pct | append: '%' -%}
+            {%- endif -%}
+            <label class="cq-bundle{% if forloop.index == default_index %} sel{% endif %}"
+                   data-opt
+                   data-variant="{{ variant.id }}"
+                   data-name="{{ variant.title | escape }}"
+                   data-money-onetime="{{ variant.price | money }}"
+                   data-compare="{% if variant.compare_at_price > variant.price %}{{ variant.compare_at_price | money }}{% endif %}"
+                   data-save="{% if save_pct > 0 %}{{ save_pct }}{% endif %}"
+                   {%- if alloc %} data-money-sub="{{ alloc.price | money }}" data-plan-id="{{ alloc.selling_plan.id }}"{% endif %}>
+              <input type="radio" name="cq-variant" value="{{ variant.id }}"{% if forloop.index == default_index %} checked{% endif %}{% unless variant.available %} disabled{% endunless %}>
+              {%- if badge != blank -%}<span class="cq-bundle-badge{% if forloop.index != default_index %} quiet{% endif %}">{{ badge }}</span>{%- endif -%}
+              <span class="cq-bundle-row">
+                <span class="cq-radio" aria-hidden="true"></span>
+                <span class="cq-bundle-name">
+                  <b>{{ variant.title | escape }}</b>
+                  {%- if variant.metafields.custom.supply_note != blank %}<small>{{ variant.metafields.custom.supply_note }}</small>{% endif -%}
+                </span>
+                <span class="cq-bundle-price">
+                  <b data-price>{{ variant.price | money }}</b>
+                  {%- if variant.metafields.custom.per_note != blank %}<small data-per>{{ variant.metafields.custom.per_note }}</small>{% endif -%}
+                </span>
+              </span>
+            </label>
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
+
+      <div class="gs-pricebar">
+        <span class="gs-price-now" data-price-now></span>
+        <s class="gs-price-was" data-price-was hidden></s>
+        <span class="gs-price-save" data-price-save hidden></span>
+      </div>
+
+      <button class="cq-buy-cta" type="button" data-add>{{ section.settings.cta_label | escape }}</button>
+      {%- if section.settings.guarantee_line != blank -%}<div class="cq-buy-guarantee">{{ section.settings.guarantee_line }}</div>{%- endif -%}
+
+      {%- if section.settings.phone != blank -%}
+      <div class="cq-buy-phone">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.2 3.8h4.4l1.6 4.6-2.4 1.8a13.4 13.4 0 006 6l1.8-2.4 4.6 1.6v4.4c0 .8-.7 1.5-1.5 1.4C10.2 20.4 3.6 13.8 2.8 5.3c-.1-.8.6-1.5 1.4-1.5z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <div><b>{{ section.settings.phone_lead | escape }}</b> Call <a href="tel:{{ tel }}">{{ section.settings.phone | escape }}</a> — a real person answers {{ section.settings.phone_hours | escape }}.{% if section.settings.callback_link != blank %} Or <a href="{{ section.settings.callback_link }}">request a call back</a>.{% endif %}</div>
+      </div>
+      {%- endif -%}
+
+      {%- if section.settings.maker_name != blank -%}
+      <div class="cq-buy-maker">
+        {%- if section.settings.maker_image != blank -%}<span class="cq-founder-chip" style="background-image:url({{ section.settings.maker_image | image_url: width: 96 }})" role="img" aria-label="{{ section.settings.maker_name | escape }}"></span>{%- endif -%}
+        <span>{{ section.settings.maker_prefix | default: 'Designed by' | escape }} <b>{{ section.settings.maker_name | escape }}</b>{% if section.settings.maker_line != blank %} — {{ section.settings.maker_line | escape }}{% endif %}{% if section.settings.maker_link != blank %} · <a href="{{ section.settings.maker_link }}">Our story</a>{% endif %}</span>
+      </div>
+      {%- endif -%}
+
+      {%- if section.blocks.size > 0 -%}
+      <ul class="cq-perks">
+        {%- for block in section.blocks -%}
+          {%- if block.type == 'perk' -%}<li {{ block.shopify_attributes }}>{{ block.settings.text | escape }}</li>{%- endif -%}
+        {%- endfor -%}
+      </ul>
+      {%- endif -%}
+
+      <div class="cq-pays" aria-label="Accepted payment methods">
+        <span class="cq-pay">VISA</span><span class="cq-pay">MASTERCARD</span><span class="cq-pay">AMEX</span><span class="cq-pay">SHOP PAY</span><span class="cq-pay">PAYPAL</span><span class="cq-pay">G PAY</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+{%- if section.settings.show_sticky -%}
+<div class="cq-sticky" data-sticky-bar aria-hidden="true">
+  <div class="cq-sticky-in">
+    <div class="cq-sticky-price"><b data-sticky-price></b><small data-sticky-plan></small></div>
+    {%- if section.settings.phone != blank -%}
+    <a class="cq-sticky-call" href="tel:{{ tel }}" aria-label="Call to order: {{ section.settings.phone | escape }}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.2 3.8h4.4l1.6 4.6-2.4 1.8a13.4 13.4 0 006 6l1.8-2.4 4.6 1.6v4.4c0 .8-.7 1.5-1.5 1.4C10.2 20.4 3.6 13.8 2.8 5.3c-.1-.8.6-1.5 1.4-1.5z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    {%- endif -%}
+    <button class="cq-sticky-add" type="button" data-sticky-add>{{ section.settings.cta_label | escape }}</button>
+  </div>
+</div>
+{%- endif -%}
+
+<script>
+(function(){
+  var root = document.querySelector('[data-cq-buy]');
+  if(!root) return;
+  var plan = root.dataset.defaultPlan || 'onetime';
+  var opts = Array.prototype.slice.call(root.querySelectorAll('[data-opt]'));
+  if(!opts.length) return;
+
+  var addBtn      = root.querySelector('[data-add]');
+  var planBtns    = Array.prototype.slice.call(root.querySelectorAll('.cq-toggle [data-plan]'));
+  var priceNow    = root.querySelector('[data-price-now]');
+  var priceWas    = root.querySelector('[data-price-was]');
+  var priceSave   = root.querySelector('[data-price-save]');
+  var selName     = root.querySelector('[data-sel-name]');
+  var stickyBar   = document.querySelector('[data-sticky-bar]');
+  var stickyPrice = stickyBar && stickyBar.querySelector('[data-sticky-price]');
+  var stickyPlan  = stickyBar && stickyBar.querySelector('[data-sticky-plan]');
+  var stickyAdd   = stickyBar && stickyBar.querySelector('[data-sticky-add]');
+
+  function selected(){ return root.querySelector('[data-opt].sel') || opts[0]; }
+  function moneyOf(el){
+    return (plan === 'sub' && el.dataset.moneySub) ? el.dataset.moneySub : el.dataset.moneyOnetime;
+  }
+
+  function render(){
+    var sel = selected();
+    var money = moneyOf(sel);
+
+    // per-row prices (classic bundle layout only)
+    opts.forEach(function(o){
+      var el = o.querySelector('[data-price]');
+      if(el) el.textContent = moneyOf(o);
+    });
+
+    if(priceNow) priceNow.textContent = money;
+
+    // compare-at + save badge only apply to one-time pricing
+    var showCompare = plan !== 'sub' && sel.dataset.compare;
+    if(priceWas){
+      priceWas.textContent = sel.dataset.compare || '';
+      priceWas.hidden = !showCompare;
+    }
+    if(priceSave){
+      priceSave.textContent = sel.dataset.save ? 'Save ' + sel.dataset.save + '%' : '';
+      priceSave.hidden = !(showCompare && sel.dataset.save);
+    }
+
+    if(selName) selName.textContent = sel.dataset.name || '';
+    if(stickyPrice) stickyPrice.textContent = money;
+    if(stickyPlan){
+      stickyPlan.textContent = (plan === 'sub' ? 'Subscribe & Save · ' : '') + (sel.dataset.name || '');
+    }
+    planBtns.forEach(function(btn){
+      var on = btn.dataset.plan === plan;
+      btn.classList.toggle('on', on);
+      btn.setAttribute('aria-pressed', on);
+    });
+  }
+
+  planBtns.forEach(function(btn){
+    btn.addEventListener('click', function(){ plan = btn.dataset.plan; render(); });
+  });
+
+  opts.forEach(function(o){
+    var input = o.querySelector('input');
+    if(!input) return;
+    input.addEventListener('change', function(){
+      opts.forEach(function(x){ x.classList.remove('sel'); });
+      o.classList.add('sel');
+      render();
+    });
+  });
+
+  function addToCart(btn){
+    var sel = selected();
+    var item = { id: parseInt(sel.dataset.variant, 10), quantity: 1 };
+    if(plan === 'sub' && sel.dataset.planId){ item.selling_plan = parseInt(sel.dataset.planId, 10); }
+    btn.disabled = true;
+    var original = btn.textContent;
+    btn.textContent = 'Adding…';
+    fetch('/cart/add.js', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify({ items: [item] })
+    }).then(function(r){ return r.json(); })
+      .then(function(){
+        btn.disabled = false;
+        btn.textContent = original;
+        if (window.cqCartDrawer && window.cqCartDrawer.open) { window.cqCartDrawer.open(); }
+        else { window.location.href = '{{ routes.cart_url }}'; }
+      })
+      .catch(function(){
+        btn.disabled = false;
+        btn.textContent = original;
+        window.location.href = '{{ routes.cart_url }}';
+      });
+  }
+  if(addBtn) addBtn.addEventListener('click', function(){ addToCart(addBtn); });
+  if(stickyAdd) stickyAdd.addEventListener('click', function(){ addToCart(stickyAdd); });
+
+  if(stickyBar && 'IntersectionObserver' in window){
+    new IntersectionObserver(function(entries){
+      var e = entries[0];
+      var show = !e.isIntersecting && e.boundingClientRect.bottom <= 0;
+      stickyBar.classList.toggle('show', show);
+      stickyBar.setAttribute('aria-hidden', !show);
+    }, { threshold: 0 }).observe(root);
+  }
+
+  // ---- gallery: thumbnails scroll the main swipe track; active thumb follows scroll ----
+  var gal = root.querySelector('[data-gallery]');
+  if(gal){
+    var track  = gal.querySelector('[data-gallery-track]');
+    var slides = Array.prototype.slice.call(gal.querySelectorAll('[data-slide]'));
+    var thumbs = Array.prototype.slice.call(gal.querySelectorAll('[data-thumb]'));
+    thumbs.forEach(function(t){
+      t.addEventListener('click', function(){
+        var i = parseInt(t.dataset.thumb, 10);
+        if(slides[i]) slides[i].scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+      });
+    });
+    if(thumbs.length && 'IntersectionObserver' in window){
+      var galIO = new IntersectionObserver(function(entries){
+        entries.forEach(function(e){
+          if(e.isIntersecting){
+            var i = slides.indexOf(e.target);
+            thumbs.forEach(function(t, ti){ t.classList.toggle('on', ti === i); });
+          }
+        });
+      }, { root: track, threshold: 0.6 });
+      slides.forEach(function(s){ galIO.observe(s); });
+    }
+
+    // selecting a design scrolls the gallery to that variant's image
+    opts.forEach(function(o){
+      var input = o.querySelector('input');
+      var img = o.querySelector('.gs-sw-img img, .gs-set-thumb img');
+      if(!input || !img) return;
+      input.addEventListener('change', function(){
+        var want = (img.currentSrc || img.src || '').split('?')[0].split('/').pop();
+        for(var i = 0; i < slides.length; i++){
+          var s = slides[i].querySelector('img');
+          if(!s) continue;
+          var have = (s.currentSrc || s.src || '').split('?')[0].split('/').pop();
+          if(have === want){
+            slides[i].scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+            break;
+          }
+        }
+      });
+    });
+  }
+
+  render();
+})();
+</script>
+
+{% schema %}
+{
+  "name": "Cogniq buy box",
+  "tag": "section",
+  "class": "cq-buy-section",
+  "settings": [
+    { "type": "paragraph", "content": "Uses this template's product. Products with more variants than the swatch threshold show an image swatch grid; fewer show stacked bundle rows. Subscribe & Save appears automatically when Shopify Subscriptions selling plans exist." },
+    { "type": "image_picker", "id": "image", "label": "Fallback image", "info": "Only used if the product has no images." },
+    { "type": "text", "id": "kicker", "label": "Kicker", "default": "Reusable garden art mold" },
+    { "type": "richtext", "id": "subtitle", "label": "Short description", "default": "<p>Pour concrete, let it set, lift the mold — and paint a one-of-a-kind stepping stone for your garden.</p>" },
+    { "type": "text", "id": "rating_text", "label": "Rating text", "default": "4.8 · 2,100+ happy gardeners" },
+    { "type": "richtext", "id": "quote", "label": "Quote (desktop only)", "default": "<p>\"One mold, a bag of concrete, and an afternoon. That's the whole project.\"</p>" },
+    { "type": "text", "id": "quote_by", "label": "Quote attribution" },
+    { "type": "header", "content": "Design picker" },
+    { "type": "text", "id": "picker_label", "label": "Picker label", "default": "Choose your design" },
+    { "type": "range", "id": "swatch_threshold", "label": "Show swatch grid above this many variants", "min": 2, "max": 12, "step": 1, "default": 6 },
+    { "type": "text", "id": "set_match", "label": "Bundle variant keyword", "default": "Set", "info": "Variants whose title contains this word are shown as the highlighted bundle card instead of a swatch." },
+    { "type": "text", "id": "set_title", "label": "Bundle card title", "default": "Complete Set" },
+    { "type": "text", "id": "set_note", "label": "Bundle card note", "default": "Every design in one box." },
+    { "type": "header", "content": "Offer callout" },
+    { "type": "checkbox", "id": "tv_offer_enable", "label": "Show offer banner", "default": true },
+    { "type": "text", "id": "tv_offer_tag", "label": "Small tag", "default": "Limited time" },
+    { "type": "text", "id": "tv_offer_title", "label": "Headline", "default": "Spring Garden Sale" },
+    { "type": "text", "id": "tv_offer_sub", "label": "Sub-line", "default": "Save while stock lasts — discount applied automatically at checkout." },
+    { "type": "header", "content": "Subscription" },
+    { "type": "checkbox", "id": "show_subscribe", "label": "Show Subscribe & Save toggle", "default": false },
+    { "type": "text", "id": "sub_note", "label": "Subscribe note", "default": "extra 15% off" },
+    { "type": "header", "content": "Call to action" },
+    { "type": "text", "id": "cta_label", "label": "Add-to-cart label", "default": "Add to cart" },
+    { "type": "richtext", "id": "guarantee_line", "label": "Guarantee line", "default": "<p>Free replacement or full refund if you're not happy.</p>" },
+    { "type": "header", "content": "Phone panel" },
+    { "type": "text", "id": "phone_lead", "label": "Phone lead", "default": "Prefer to order by phone?" },
+    { "type": "text", "id": "phone", "label": "Phone number" },
+    { "type": "text", "id": "phone_hours", "label": "Phone hours", "default": "Mon–Fri, 9am–6pm ET" },
+    { "type": "url", "id": "callback_link", "label": "Request-a-callback link" },
+    { "type": "header", "content": "Maker credit" },
+    { "type": "image_picker", "id": "maker_image", "label": "Maker photo (circle)" },
+    { "type": "text", "id": "maker_prefix", "label": "Prefix", "default": "Designed by" },
+    { "type": "text", "id": "maker_name", "label": "Maker name" },
+    { "type": "text", "id": "maker_line", "label": "Maker line" },
+    { "type": "url", "id": "maker_link", "label": "Maker link" },
+    { "type": "header", "content": "Sticky add-to-cart bar" },
+    { "type": "checkbox", "id": "show_sticky", "label": "Show sticky bar after scrolling past the buy box", "default": true },
+    { "type": "header", "content": "Perks" },
+    { "type": "paragraph", "content": "Add perk blocks below (shown under the buy button)." }
+  ],
+  "blocks": [
+    { "type": "perk", "name": "Perk", "settings": [ { "type": "text", "id": "text", "label": "Perk text", "default": "Free shipping on every order" } ] }
+  ],
+  "presets": [
+    { "name": "Cogniq buy box", "blocks": [ { "type": "perk" }, { "type": "perk" }, { "type": "perk" } ] }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,77 @@
+{%- comment -%}
+  Guarantee (v3). Self-contained, scoped to .cq-guar. Compact on phone.
+  v3: the built-in seal's two centre lines are settings instead of hardcoded
+  text, so the seal reads correctly for any product.
+{%- endcomment -%}
+
+<style>
+  .cq-guar{
+    --pine:#1E4D45; --ink:#22312D; --moss:#51685F; --gold:#E9C169; --gold-deep:#A9720A;
+    --sans:"Avenir Next",Avenir,"Segoe UI",-apple-system,"Helvetica Neue",Arial,sans-serif;
+    --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+    background:#F4F6F1; padding:clamp(44px,6vw,76px) 20px; font-family:var(--sans); color:var(--ink);
+  }
+  .cq-guar *{box-sizing:border-box}
+  .cq-guar-in{max-width:1080px; margin:0 auto; display:grid; grid-template-columns:1fr; gap:clamp(18px,3vw,44px); align-items:center; justify-items:center; text-align:center}
+  @media (min-width:760px){ .cq-guar-in{grid-template-columns:auto 1fr; justify-items:start; text-align:left} }
+  .cq-guar-seal{width:clamp(120px,26vw,180px); height:auto; flex:none}
+  .cq-guar-seal--img{aspect-ratio:1; object-fit:contain; border-radius:50%; filter:drop-shadow(0 10px 22px rgba(20,54,48,.18))}
+  .cq-guar-eyebrow{margin:0 0 8px; font-size:12px; font-weight:700; letter-spacing:.17em; text-transform:uppercase; color:var(--gold-deep)}
+  .cq-guar-title{margin:0; font-family:var(--serif); font-weight:600; line-height:1.16; font-size:clamp(23px,4.4vw,38px); max-width:24ch; text-wrap:balance}
+  .cq-guar-body{margin:10px 0 0; font-size:14.5px; line-height:1.55; color:var(--moss); max-width:58ch}
+  .cq-guar-list{list-style:none; margin:14px 0 0; padding:0; display:grid; gap:7px; justify-items:center}
+  @media (min-width:760px){ .cq-guar-list{justify-items:start} }
+  .cq-guar-list li{display:flex; gap:8px; align-items:baseline; font-size:13.5px; font-weight:600; text-align:left}
+  .cq-guar-list li::before{content:"✓"; color:var(--pine); font-weight:800; flex:none}
+</style>
+
+<section class="cq-guar">
+  <div class="cq-guar-in">
+    {%- if section.settings.seal_image != blank -%}
+      <img class="cq-guar-seal cq-guar-seal--img" src="{{ section.settings.seal_image | image_url: width: 420 }}" alt="{{ section.settings.seal_top | escape }} {{ section.settings.seal_bottom | escape }}" width="180" height="180" loading="lazy">
+    {%- else -%}
+    <svg class="cq-guar-seal" viewBox="0 0 190 190" role="img" aria-label="{{ section.settings.seal_top | escape }} {{ section.settings.seal_mid1 | escape }} {{ section.settings.seal_mid2 | escape }} {{ section.settings.seal_bottom | escape }}">
+      <circle cx="95" cy="95" r="90" fill="#1E4D45"/>
+      <circle cx="95" cy="95" r="80" fill="none" stroke="#E9C169" stroke-width="2" stroke-dasharray="4 6"/>
+      <text x="95" y="76" text-anchor="middle" font-family="Avenir Next,Segoe UI,Arial,sans-serif" font-size="13" font-weight="700" letter-spacing="3" fill="#E9C169">{{ section.settings.seal_top | escape }}</text>
+      <text x="95" y="108" text-anchor="middle" font-family="Iowan Old Style,Palatino,Georgia,serif" font-size="30" font-weight="700" fill="#FFF">{{ section.settings.seal_mid1 | escape }}</text>
+      <text x="95" y="134" text-anchor="middle" font-family="Iowan Old Style,Palatino,Georgia,serif" font-size="21" font-style="italic" fill="#FFF">{{ section.settings.seal_mid2 | escape }}</text>
+      <text x="95" y="158" text-anchor="middle" font-family="Avenir Next,Segoe UI,Arial,sans-serif" font-size="11" font-weight="700" letter-spacing="2.4" fill="#E9C169">{{ section.settings.seal_bottom | escape }}</text>
+    </svg>
+    {%- endif -%}
+    <div>
+      {%- if section.settings.kicker != blank -%}<p class="cq-guar-eyebrow">{{ section.settings.kicker | escape }}</p>{%- endif -%}
+      <h2 class="cq-guar-title">{{ section.settings.heading | escape }}</h2>
+      <p class="cq-guar-body">{{ section.settings.body | escape }}</p>
+      {%- if section.blocks.size > 0 -%}
+      <ul class="cq-guar-list">
+        {%- for block in section.blocks -%}<li {{ block.shopify_attributes }}>{{ block.settings.text | escape }}</li>{%- endfor -%}
+      </ul>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Cogniq guarantee",
+  "tag": "section",
+  "class": "cq-guar-section",
+  "settings": [
+    { "type": "image_picker", "id": "seal_image", "label": "Seal badge image", "info": "Replaces the built-in seal. Use a square badge — it's shown as a circle. A transparent PNG looks cleanest." },
+    { "type": "header", "content": "Built-in seal text (four stacked lines)" },
+    { "type": "text", "id": "seal_top", "label": "Line 1 (small caps)", "default": "100%" },
+    { "type": "text", "id": "seal_mid1", "label": "Line 2 (large)", "default": "Risk" },
+    { "type": "text", "id": "seal_mid2", "label": "Line 3 (italic)", "default": "Free" },
+    { "type": "text", "id": "seal_bottom", "label": "Line 4 (small caps)", "default": "GUARANTEE" },
+    { "type": "header", "content": "Copy" },
+    { "type": "text", "id": "kicker", "label": "Kicker", "default": "Zero-risk promise" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Love it, or we make it right." },
+    { "type": "textarea", "id": "body", "label": "Body", "default": "If your mold arrives damaged or you're not happy with it, contact us and we'll arrange a free replacement or a full refund. No complicated forms, no runaround." }
+  ],
+  "blocks": [
+    { "type": "point", "name": "Promise point", "settings": [ { "type": "text", "id": "text", "label": "Text", "default": "Free replacement or full refund" } ] }
+  ],
+  "presets": [ { "name": "Cogniq guarantee", "blocks": [ { "type": "point" } ] } ]
+}
+{% endschema %}

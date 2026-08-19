@@ -1,0 +1,281 @@
+{
+  "sections": {
+    "hero": {
+      "type": "cogniq-hero",
+      "blocks": {
+        "chip1": { "type": "chip", "settings": { "text": "14 designs" } },
+        "chip2": { "type": "chip", "settings": { "text": "Reusable mold" } },
+        "chip3": { "type": "chip", "settings": { "text": "Beginner friendly" } },
+        "chip4": { "type": "chip", "settings": { "text": "≈15\" finished" } },
+        "chip5": { "type": "chip", "settings": { "text": "Free shipping" } },
+        "float1": { "type": "float", "settings": { "title": "Reusable", "subtitle": "Cast it again and again" } },
+        "float2": { "type": "float", "settings": { "title": "No skills needed", "subtitle": "Mix, pour, wait, lift" } }
+      },
+      "block_order": ["chip1", "chip2", "chip3", "chip4", "chip5", "float1", "float2"],
+      "settings": {
+        "eyebrow": "Reusable molds · 14 garden designs",
+        "heading": "Turn a bag of concrete into <em>garden art.</em>",
+        "subheading": "<p>Pour it, let it set, lift the mold away — and you have a stepping stone with real relief detail. Paint it your way, then make the next one with the same mold.</p>",
+        "image": "shopify://shop_images/IMG_001_1.png",
+        "award_text": "",
+        "award_year": "",
+        "founder_name": "",
+        "founder_link": "",
+        "cta1_label": "Shop the designs →",
+        "cta1_link": "shopify://products/garden-art-stepping-stone-mold",
+        "cta1_phone": false,
+        "cta2_label": "See how it works",
+        "cta2_link": "shopify://pages/how-it-works",
+        "call_note": "<p>Free shipping on every order · risk-free guarantee</p>",
+        "rating_text": "4.8 — loved by 2,100+ gardeners",
+        "show_sticky": true,
+        "sticky_label": "Shop the designs →"
+      }
+    },
+    "strip": {
+      "type": "cogniq-standards-strip",
+      "blocks": {
+        "s1": { "type": "item", "settings": { "icon": "i-palette", "title": "14 designs", "subtitle": "one for every garden" } },
+        "s2": { "type": "item", "settings": { "icon": "i-recycle", "title": "Reusable mold", "subtitle": "cast it again & again" } },
+        "s3": { "type": "item", "settings": { "icon": "i-stone", "title": "≈15 inches", "subtitle": "finished stone size" } },
+        "s4": { "type": "item", "settings": { "icon": "i-brush", "title": "Paint it yours", "subtitle": "beginner friendly" } },
+        "s5": { "type": "item", "settings": { "icon": "i-truck", "title": "Free shipping", "subtitle": "on every order" } }
+      },
+      "block_order": ["s1", "s2", "s3", "s4", "s5"],
+      "settings": {}
+    },
+    "empathy": {
+      "type": "cogniq-empathy",
+      "blocks": {
+        "v1": {
+          "type": "vignette",
+          "settings": {
+            "icon": "i-stone",
+            "title": "The muddy shortcut across the lawn",
+            "text": "Everyone cuts the same corner, and the grass gave up on it two summers ago."
+          }
+        },
+        "v2": {
+          "type": "vignette",
+          "settings": {
+            "icon": "i-home",
+            "title": "A garden that looks like everyone else's",
+            "text": "The same grey slabs and the same big-box planters as three houses down the street."
+          }
+        },
+        "v3": {
+          "type": "vignette",
+          "settings": {
+            "icon": "i-heart",
+            "title": "Store-bought decor that never feels like yours",
+            "text": "It's fine. It's just not something you point at and say — I made that."
+          }
+        }
+      },
+      "block_order": ["v1", "v2", "v3"],
+      "settings": {
+        "kicker": "Sound familiar?",
+        "heading": "Your garden should look like nobody else's.",
+        "pivot": "<p>A path is the easiest place to start. <strong>One reusable mold, a bag of concrete and an afternoon</strong> gives you stepping stones with real relief detail — and because you choose the colours, no two ever come out the same.</p>"
+      }
+    },
+    "teaser": {
+      "type": "cogniq-teaser",
+      "blocks": {
+        "f1": { "type": "feature", "settings": { "text": "Reusable" } },
+        "f2": { "type": "feature", "settings": { "text": "Beginner friendly" } },
+        "f3": { "type": "feature", "settings": { "text": "≈15\" finished" } },
+        "f4": { "type": "feature", "settings": { "text": "Concrete · cement · plaster · resin" } }
+      },
+      "block_order": ["f1", "f2", "f3", "f4"],
+      "settings": {
+        "product": "garden-art-stepping-stone-mold",
+        "image": "shopify://shop_images/IMG_001_1.png",
+        "kicker": "The product",
+        "heading": "Garden Art Stepping Stone Mold",
+        "rating_text": "4.8 · 2,100+ happy gardeners",
+        "description": "A flexible, reusable mold that turns ordinary concrete into a detailed garden stepping stone. Choose one design — or take the complete set.",
+        "price_text": "",
+        "price_note": "per mold · save 43% today",
+        "cta_label": "See all 14 designs →",
+        "cta_link": "shopify://products/garden-art-stepping-stone-mold"
+      }
+    },
+    "method": {
+      "type": "cogniq-method",
+      "blocks": {
+        "m1": {
+          "type": "pillar",
+          "settings": {
+            "label": "No. 1 — POUR",
+            "title": "Fill the mold",
+            "text": "Mix your concrete and pour it in, working it into the relief so every leaf and feather picks up the detail."
+          }
+        },
+        "m2": {
+          "type": "pillar",
+          "settings": {
+            "label": "No. 2 — SET",
+            "title": "Let it cure",
+            "text": "Leave it flat until it's fully hard. The mold flexes, so the finished stone releases cleanly — no chipping, no prying."
+          }
+        },
+        "m3": {
+          "type": "pillar",
+          "settings": {
+            "label": "No. 3 — PAINT",
+            "title": "Make it yours",
+            "text": "Bright florals, natural stone tones, weathered vintage. The colours are where your stone stops looking store-bought."
+          }
+        }
+      },
+      "block_order": ["m1", "m2", "m3"],
+      "settings": {
+        "anchor": "method",
+        "kicker": "How it works",
+        "heading": "Three steps. One afternoon. A stone that lasts for years.",
+        "attrib": "",
+        "note": "<p>No special skills and no expensive tools. If you can mix a bucket of concrete you can do this — and the mold is ready for the next pour as soon as it's rinsed.</p>"
+      }
+    },
+    "featured": {
+      "type": "cogniq-featured",
+      "settings": {
+        "eyebrow": "The Cardinal design",
+        "heading": "From a bag of concrete to the prettiest path on the street",
+        "image": "shopify://shop_images/Cardinal.png",
+        "caption": "The Cardinal relief — one of fourteen designs in the range.",
+        "text": "Every stone comes out of the same mold, and no two ever end up looking alike, because you pick the colours. Lay one as a feature, or a whole run of different creatures down the side of the house.",
+        "badge": "",
+        "show_play": false,
+        "link": "shopify://products/garden-art-stepping-stone-mold",
+        "link_label": "Browse the 14 designs"
+      }
+    },
+    "reviews": {
+      "type": "cogniq-reviews",
+      "blocks": {
+        "r1": {
+          "type": "review",
+          "settings": {
+            "source": "shopify",
+            "quote": "\"Made four of these for the path to my greenhouse. The detail on the cardinal is far sharper than I expected from a mold at this price.\"",
+            "initials": "MK",
+            "who": "Margaret K.",
+            "meta": "Verified buyer · Cardinal"
+          }
+        },
+        "r2": {
+          "type": "review",
+          "settings": {
+            "source": "trustpilot",
+            "quote": "\"I've cast eleven stones off one mold so far and it's still perfect. Best value garden purchase I've made in years.\"",
+            "initials": "RT",
+            "who": "Robert T.",
+            "meta": "Verified buyer · Complete set"
+          }
+        },
+        "r3": {
+          "type": "review",
+          "settings": {
+            "source": "inperson",
+            "quote": "\"Did this with my grandkids on a Saturday. They painted theirs, I painted mine, and now the whole back path belongs to us.\"",
+            "initials": "DS",
+            "who": "Diane S.",
+            "meta": "Verified buyer · Bee"
+          }
+        },
+        "r4": {
+          "type": "review",
+          "settings": {
+            "source": "shopify",
+            "quote": "\"Bought the complete set and laid a different animal every metre down the side of the house. Neighbours keep asking where I got them.\"",
+            "initials": "JW",
+            "who": "James W.",
+            "meta": "Verified buyer · Complete set"
+          }
+        },
+        "r5": {
+          "type": "review",
+          "settings": {
+            "source": "inperson",
+            "quote": "\"Concrete is messy and I am not remotely crafty, but this genuinely was pour and wait. The mold peeled away without breaking anything.\"",
+            "initials": "EP",
+            "who": "Ellen P.",
+            "meta": "Verified buyer · Sunflower"
+          }
+        },
+        "r6": {
+          "type": "review",
+          "settings": {
+            "source": "trustpilot",
+            "quote": "\"Arrived quicker than expected and the mold is noticeably thicker than the cheap ones I've tried before. Still going after a full summer.\"",
+            "initials": "CB",
+            "who": "Carol B.",
+            "meta": "Verified buyer · Owl Haven"
+          }
+        }
+      },
+      "block_order": ["r1", "r2", "r3", "r4", "r5", "r6"],
+      "settings": {
+        "anchor": "reviews",
+        "kicker": "Customer reviews",
+        "heading": "Paths, patios and porches — in their words.",
+        "score": "4.8",
+        "count_text": "2,100+ reviews",
+        "sources_text": "Reviews collected via Shopify, Trustpilot & customer interviews",
+        "note": "Sample reviews shown for design purposes — replace with real verified reviews before launch. Testimonials reflect individual experiences."
+      }
+    },
+    "guarantee": {
+      "type": "cogniq-guarantee",
+      "blocks": {
+        "g1": { "type": "point", "settings": { "text": "Free replacement or a full refund — your choice" } },
+        "g2": { "type": "point", "settings": { "text": "A real person replies within 24 hours" } },
+        "g3": { "type": "point", "settings": { "text": "Every parcel is tracked and shipping-insured" } }
+      },
+      "block_order": ["g1", "g2", "g3"],
+      "settings": {
+        "seal_top": "100%",
+        "seal_mid1": "Risk",
+        "seal_mid2": "Free",
+        "seal_bottom": "GUARANTEE",
+        "kicker": "Zero-risk promise",
+        "heading": "Love it, or we make it right.",
+        "body": "If your mold arrives damaged, or you're simply not happy with it, contact us and we'll arrange a free replacement or a full refund. No excuses and no complicated forms."
+      }
+    },
+    "closer": {
+      "type": "cogniq-closer",
+      "settings": {
+        "tv_badge": "",
+        "kicker": "Garden Art Molds",
+        "heading": "Make the prettiest path on the street.",
+        "body": "Fourteen designs. One reusable mold. An afternoon's work you'll walk past every single day.",
+        "cta1_label": "Shop the designs",
+        "cta1_link": "shopify://products/garden-art-stepping-stone-mold",
+        "cta1_phone": false,
+        "cta2_label": "See how it works",
+        "cta2_link": "shopify://pages/how-it-works",
+        "small": "Free shipping on every order · tracked & insured delivery · free replacement or full refund"
+      }
+    },
+    "help": {
+      "type": "cogniq-help",
+      "blocks": {
+        "l1": { "type": "link", "settings": { "icon": "track", "label": "Track my order", "note": "See your order status", "url": "/pages/track-my-order" } },
+        "l2": { "type": "link", "settings": { "icon": "return", "label": "Refunds & returns", "note": "Free replacement or full refund", "url": "/pages/refund-returns" } },
+        "l3": { "type": "link", "settings": { "icon": "message", "label": "Message us", "note": "A real person replies within 24 hours", "url": "/pages/contact" } }
+      },
+      "block_order": ["l1", "l2", "l3"],
+      "settings": {
+        "enable": true,
+        "button_label": "Help",
+        "heading": "Need a hand?",
+        "subheading": "We're here to help",
+        "foot_note": "Free shipping · risk-free guarantee"
+      }
+    }
+  },
+  "order": ["hero", "strip", "empathy", "teaser", "method", "featured", "reviews", "guarantee", "closer", "help"]
+}

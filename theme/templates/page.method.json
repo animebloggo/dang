@@ -1,0 +1,72 @@
+{
+  "sections": {
+    "hero": {
+      "type": "cogniq-page-hero",
+      "settings": {
+        "show_crumb": true,
+        "crumb_label": "How It Works",
+        "eyebrow": "How it works",
+        "title": "Pour it. Set it. Paint it.",
+        "intro": "<p>Making a stepping stone is a genuinely simple afternoon project. Here's the whole process, start to finish — no special tools and no experience required.</p>",
+        "bg": "#EDF2EA"
+      }
+    },
+    "method": {
+      "type": "cogniq-method",
+      "blocks": {
+        "m1": { "type": "pillar", "settings": { "label": "No. 1 — POUR", "title": "Fill the mold", "text": "Mix your concrete and pour it in, working it into the relief so every leaf and feather picks up the detail." } },
+        "m2": { "type": "pillar", "settings": { "label": "No. 2 — SET", "title": "Let it cure", "text": "Leave it flat until it's fully hard. The mold flexes, so the finished stone releases cleanly — no chipping, no prying." } },
+        "m3": { "type": "pillar", "settings": { "label": "No. 3 — PAINT", "title": "Make it yours", "text": "Bright florals, natural stone tones, weathered vintage. The colours are where your stone stops looking store-bought." } }
+      },
+      "block_order": ["m1", "m2", "m3"],
+      "settings": {
+        "anchor": "method",
+        "kicker": "The short version",
+        "heading": "Three steps. One afternoon. A stone that lasts for years.",
+        "attrib": "",
+        "note": "<p>No special skills and no expensive tools. If you can mix a bucket of concrete you can do this — and the mold is ready for the next pour as soon as it's rinsed.</p>"
+      }
+    },
+    "steps": {
+      "type": "cogniq-timeline",
+      "blocks": {
+        "t1": { "type": "stage", "settings": { "when": "Step 1", "title": "Prepare the mold", "text": "Set the mold down on a flat, level surface and apply a release agent if you are using one." } },
+        "t2": { "type": "stage", "settings": { "when": "Step 2", "title": "Pour the concrete", "text": "Mix and pour carefully, working the mix down into every part of the relief so the detail comes out crisp." } },
+        "t3": { "type": "stage", "settings": { "when": "Step 3", "title": "Let it cure", "text": "Leave the piece to harden completely before you touch it. Curing time depends on your mix and the weather." } },
+        "t4": { "type": "stage", "settings": { "when": "Step 4", "title": "Release and paint", "text": "Flex the mold away to reveal the design, then paint it however you like — bright florals, natural stone, or weathered vintage." } }
+      },
+      "block_order": ["t1", "t2", "t3", "t4"],
+      "settings": {
+        "kicker": "Step by step",
+        "heading": "Four steps from wet concrete to finished garden art.",
+        "note": "<p>Cure times vary with your concrete mix, the thickness of the pour and the weather — follow the guidance on your concrete bag. Rinse the mold afterwards and it is ready for the next one.</p>"
+      }
+    },
+    "tips": {
+      "type": "cogniq-prose",
+      "settings": {
+        "eyebrow": "Getting a good result",
+        "heading": "A few things that make the difference",
+        "body": "<h3>Work the mix into the detail</h3><p>The relief is the whole point, so don't just tip the concrete in and walk away. Push it down into the deeper parts of the design and tap the sides of the mold gently to bring trapped air bubbles to the surface. That one extra minute is the difference between a crisp cardinal and a vague one.</p><h3>Don't rush the release</h3><p>Concrete that looks hard on the surface can still be soft underneath. Leaving it longer than you think you need to costs you nothing; lifting it early can pull the finer detail away with the mold.</p><h3>Seal it if it lives outdoors</h3><p>A concrete sealer over your finished paint keeps the colours from fading through a season of sun and rain. It's an optional step, but it's the one that keeps a stone looking new in its second year.</p><h3>Rinse the mold straight away</h3><p>Wash it out before any residue has a chance to cure onto the surface, and the mold will keep releasing cleanly for many more pours.</p>",
+        "note": "<p><strong>Not included:</strong> concrete, paint, sealer and release agent are all supplied by you — pick them up at any hardware store.</p>",
+        "bg": "#FFFFFF"
+      }
+    },
+    "closer": {
+      "type": "cogniq-closer",
+      "settings": {
+        "tv_badge": "",
+        "kicker": "Garden Art Molds",
+        "heading": "Ready to make your first one?",
+        "body": "Fourteen designs. One reusable mold. An afternoon's work you'll walk past every single day.",
+        "cta1_label": "Shop the designs",
+        "cta1_link": "shopify://products/garden-art-stepping-stone-mold",
+        "cta1_phone": false,
+        "cta2_label": "What's included",
+        "cta2_link": "shopify://pages/whats-included",
+        "small": "Free shipping on every order · tracked & insured delivery · free replacement or full refund"
+      }
+    }
+  },
+  "order": ["hero", "method", "steps", "tips", "closer"]
+}

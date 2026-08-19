@@ -1,0 +1,26 @@
+{
+  "name": "Footer",
+  "type": "footer",
+  "sections": {
+    "cogniq_footer": {
+      "type": "cogniq-footer",
+      "settings": {
+        "brand": "Cogniq",
+        "blurb": "Reusable molds for making your own garden art. Pour concrete, lift the mold, paint it your way — and end up with a path that looks like nobody else's.",
+        "menu1_title": "Shop",
+        "menu1": "cogniq-shop",
+        "menu2_title": "Learn",
+        "menu2": "cogniq-learn",
+        "phone": "1-269-748-0209",
+        "hours": "Mon–Fri · 9am–6pm ET",
+        "callback_link": "",
+        "catalog_link": "",
+        "email": "support@getcogniq.com",
+        "cancel_note": "",
+        "fda": "<p>Product photographs show painted examples. The package contains the mold only — concrete, paint and finishing supplies are not included. Finished size, cure time and final appearance vary with the casting material you use and how you decorate it. Customer reviews reflect individual experiences.</p>",
+        "legal_menu": "cogniq-legal"
+      }
+    }
+  },
+  "order": ["cogniq_footer"]
+}

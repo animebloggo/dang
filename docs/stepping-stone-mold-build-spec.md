@@ -1,82 +1,93 @@
-# Stepping Stone Mold — theme remake build spec
+# Garden Art Stepping Stone Mold — theme remake
 
-Target theme: **29 july cogniq - edit theme** (`gid://shopify/OnlineStoreTheme/164312908001`, UNPUBLISHED)
-Store: CogniQ / getcogniq.com · Branding: **kept as-is** (per decision) · Edit **in place**
+Theme: **29 july cogniq - edit theme** (`gid://shopify/OnlineStoreTheme/164312908001`, UNPUBLISHED)
+Store: CogniQ / getcogniq.com — **live and not password-protected**
 
-New product: Garden Art Stepping Stone Mold
-Source page: `https://pisania.com/products/💥garden-art-stepping-stone-mold💥`
+`theme/` mirrors every file pushed to Shopify. All 11 files were verified byte-for-byte
+against the deployed copies after upload.
 
-## Status: BLOCKED on source content
+## Two publish steps are deliberately NOT done
 
-`pisania.com` is denied by this environment's egress policy — the gateway returns
-`403` to `CONNECT pisania.com:443` (proxy log: `kind: connect_rejected`). Both WebFetch
-and curl fail identically. Per proxy policy this must not be routed around; the domain
-needs allowlisting for the environment. Nothing was fetched from it.
+The storefront is public, so publishing was left to a human:
 
-Also missing: no garden/stone/mold images exist in Shopify Files yet (`files` query returns
-0 matches), so product imagery has to come from the source page too.
+1. **Product is still DRAFT.** Setting it Active makes it live on getcogniq.com immediately,
+   under the currently-published Cogniq theme (which has no `product.garden` template).
+2. **Theme is still unpublished.** Publish it, *then* set the product Active.
 
-## Existing architecture (mapped — reusable as-is)
+Until step 1, `/products/garden-art-stepping-stone-mold` returns 404 even in theme preview.
 
-Custom sections are all `cogniq-*` and are **settings-driven**: essentially all copy lives in
-the template JSON, not the Liquid. This is why the remake is mostly a content swap.
+## Product
 
-### Home — `templates/index.json`
-| order | section | role in the funnel |
-|---|---|---|
-| 1 | `cogniq-hero` | eyebrow, `<em>`-accented heading, subheading, product image, award badge, founder chip, 2 CTAs, sticky bar; `chip` + `float` blocks |
-| 2 | `cogniq-standards-strip` | 5 icon/title/subtitle trust items *(currently disabled)* |
-| 3 | `cogniq-empathy` | "Sound familiar?" — 3 pain vignettes + pivot paragraph |
-| 4 | `cogniq-founder` | founder story, image, pull-quote, `cred` blocks |
-| 5 | `cogniq-teaser` | product card: image, heading, description, price text, CTA |
-| 6 | `cogniq-method` | 3 numbered pillars *(currently disabled)* |
-| 7 | `cogniq-featured` | "As seen on TV" press feature |
-| 8 | `cogniq-reviews` | score + count + 6 `review` blocks (source: shopify/trustpilot/inperson) |
-| 9 | `cogniq-guarantee` | seal + `point` blocks *(currently disabled)* |
-| 10 | `cogniq-closer` | final dual CTA + reassurance line |
-| 11 | `cogniq-help` | floating help widget, `link` blocks |
+`gid://shopify/Product/9682147606753`
 
-### Product — `templates/product.cogniq.json`
-`cogniq-buy-box` → `cogniq-ingredients` → `cogniq-timeline` → `cogniq-reviews` →
-`cogniq-guarantee` → `cogniq-faq` → `cogniq-closer` → `cogniq-help`
+| | |
+|---|---|
+| Title | `💥Garden Art Stepping Stone Mold💥` ➜ `Garden Art Stepping Stone Mold` |
+| Handle | emoji-encoded ➜ `garden-art-stepping-stone-mold` |
+| Template suffix | *(none)* ➜ `garden` |
+| Product type | *(empty)* ➜ `Garden Mold` |
+| Tags | + stepping-stone, mold, diy, reusable, garden-art |
+| SEO | title + description written |
 
-### Chrome
-- `sections/header-group.json`: `cogniq-icons` (SVG sprite) + `cogniq-announcement` (3 rotating items) + `cogniq-header`
-- `sections/footer-group.json`: `cogniq-footer`
-- Content pages: `page.faq.json`, `page.founder.json`, `page.ingredients.json`, `page.method.json`, `page.reviews.json`
+15 variants: 14 designs @ $25.98 (compare $45.90, −43%) + Full 14-Style Set @ $199.00
+(compare $642.60, −69%). Every variant has its own image. No selling plans.
+
+## Theme files changed (11)
+
+**Liquid**
+- `sections/cogniq-buy-box.liquid` — rewritten (v3). Adds an image **swatch grid** for
+  products with more variants than `swatch_threshold` (default 6); the old stacked bundle
+  rows still render for few-variant products, so the legacy Cogniq product page keeps
+  working. Any variant whose title contains `set_match` ("Set") is pulled out into a
+  highlighted bundle card. New compare-at + save-% price panel. Selecting a design scrolls
+  the gallery to that variant's photo. `founder_*` settings renamed to `maker_*`.
+- `sections/cogniq-guarantee.liquid` — the built-in SVG seal had "Empty"/"Bottle" hardcoded;
+  those two lines are now `seal_mid1` / `seal_mid2` settings.
+- `sections/cogniq-empathy.liquid`, `sections/cogniq-standards-strip.liquid` — icon `select`
+  option lists extended with the garden icons so they're pickable in the theme editor.
+- `snippets/cogniq-icons.liquid` — added `i-flower`, `i-brush`, `i-stone`, `i-recycle`,
+  `i-gift`, `i-clock`, `i-palette`, `i-home`, `i-heart`, `i-sparkle`. The `bottleArt` symbol
+  id is kept (hero/teaser reference it as a fallback) but now draws a stepping stone.
+
+**Templates**
+- `templates/index.json` — hero ➜ trust strip ➜ empathy ➜ teaser ➜ method ➜ featured ➜
+  reviews ➜ guarantee ➜ closer ➜ help
+- `templates/product.garden.json` *(new)* — buy box ➜ specs ➜ steps ➜ reviews ➜ guarantee ➜
+  FAQ ➜ closer ➜ help
+- `templates/page.faq.json` (10 Q&As), `page.reviews.json`, `page.method.json` (How It
+  Works), `page.ingredients.json` (What's Included)
+- `sections/header-group.json`, `sections/footer-group.json`
 
 ## Hook mapping — supplement ➜ garden mold
 
-| cogniq hook | stepping stone equivalent |
+| cogniq hook | became |
 |---|---|
-| empathy vignettes (memory lapses) | bare/muddy garden paths, boring patio, cost of paving |
-| method pillars (fuel/flow/defend) | pour ➜ set ➜ reveal |
-| `cogniq-ingredients` (dose/form/text) | kit contents & mold specs — size, pattern, material, reusability |
-| `cogniq-timeline` (weeks 1–2 / month 1 / month 3) | cure timeline: mix ➜ 24h set ➜ finished path |
-| buy-box bundles (1/3/6 bottles) | 1 / 2 / 4-pack mold bundles |
-| "90-day empty bottle guarantee" | returns/guarantee terms from source page |
+| memory-lapse vignettes | muddy shortcut / generic garden / store-bought decor |
+| method pillars (fuel/flow/defend) | POUR / SET / PAINT |
+| ingredients (dose/form) | specs (size, material, compatible mixes, skill, designs, box) |
+| timeline (weeks/months) | 4 casting steps |
+| 1/3/6 bottles | 14 design swatches + complete set |
+| 90-day empty-bottle guarantee | free replacement or full refund |
 
-## Buy box mechanics (`sections/cogniq-buy-box.liquid`)
+## Shopify resources also changed
 
-Reads directly from the Shopify product — no per-product Liquid changes needed:
-- Gallery from `product.images`; falls back to `section.settings.image`, then to a `#bottleArt` SVG
-- One `.cq-bundle` radio per `product.variants`, default = variant #2 (or #1 if <3 variants)
-- Badge from `variant.metafields.custom.badge`, else auto `Save N%` from `compare_at_price`
-- `variant.metafields.custom.supply_note` (under name) and `custom.per_note` (under price)
-- Subscribe & Save toggle appears only if `product.selling_plan_groups` exist
-- AJAX `/cart/add.js` + sticky add-to-cart bar
+- Pages: "The Cogniq Method" ➜ **How It Works** (`/pages/how-it-works`);
+  "Ingredients" ➜ **What's Included** (`/pages/whats-included`)
+- Menus `cogniq-main`, `cogniq-shop`, `cogniq-learn` repointed at the new product and pages
+- FDA/supplement disclaimer in the footer replaced with a product-accurate disclaimer
 
-### Liquid edits still required (small, supplement-specific)
-1. `cogniq-buy-box.liquid` — hardcoded `Formulated by` before the founder name
-2. `cogniq-buy-box.liquid` — `Choose your supply` label
-3. `cogniq-buy-box.liquid` — `#bottleArt` SVG fallback (also defined in `snippets/cogniq-icons.liquid`)
-4. Schema `default:` strings across `cogniq-*` sections (cosmetic; affects newly added sections only)
+## Known items for the owner
 
-## Execution order once unblocked
-1. Upload product images to Shopify Files
-2. Create the product (title, description, variants/bundles, compare-at prices, `custom.badge` / `custom.supply_note` / `custom.per_note` metafields)
-3. Rewrite `templates/index.json` with the new funnel copy
-4. Rewrite the product template against the new product handle
-5. Rewrite `page.faq/founder/ingredients/method/reviews` templates
-6. Apply the 4 Liquid edits above
-7. Push via `themeFilesUpsert` (allowed — theme is unpublished)
+- **Reviews are placeholders.** All six carry the built-in disclosure note. Replace with real
+  reviews before launch, or delete the section.
+- **Ratings are invented** — "4.8 · 2,100+" appears in the hero, buy box, teaser and reviews.
+  Change or remove before running traffic.
+- Phone `1-269-748-0209` (carried over from the old footer) is shown in the buy box and
+  footer. Remove if it isn't staffed.
+- Page `/pages/meet-dr-croft` still holds Cogniq founder content. It is unlinked from all
+  menus but not deleted.
+- `sections/cogniq-header|footer|announcement|icons.liquid` are license-gated: they render
+  only on `getcogniq.com` (or in the theme editor). Fine here — but they will silently
+  disappear on any other domain.
+- Store brand is still "CogniQ" per the earlier decision. Switching to "Neravio" (the
+  product's vendor) is two settings: footer `brand` and header `tagline`.

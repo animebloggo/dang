@@ -1,0 +1,61 @@
+{
+  "name": "Header",
+  "type": "header",
+  "sections": {
+    "cogniq_icons": {
+      "type": "cogniq-icons",
+      "settings": {}
+    },
+    "cogniq_announcement": {
+      "type": "cogniq-announcement",
+      "blocks": {
+        "a1": {
+          "type": "item",
+          "settings": {
+            "icon": "i-truck",
+            "line1": "Free Shipping",
+            "line2": "on every order"
+          }
+        },
+        "a2": {
+          "type": "item",
+          "settings": {
+            "icon": "i-checkc",
+            "line1": "Reusable Mold",
+            "line2": "cast it again & again"
+          }
+        },
+        "a3": {
+          "type": "item",
+          "settings": {
+            "icon": "i-shield",
+            "line1": "Risk-Free",
+            "line2": "replacement or refund"
+          }
+        }
+      },
+      "block_order": [
+        "a1",
+        "a2",
+        "a3"
+      ],
+      "settings": {
+        "bg": "#143630"
+      }
+    },
+    "cogniq_header": {
+      "type": "cogniq-header",
+      "settings": {
+        "tagline": "Garden Art",
+        "menu": "cogniq-main",
+        "phone": "",
+        "phone_note": ""
+      }
+    }
+  },
+  "order": [
+    "cogniq_icons",
+    "cogniq_announcement",
+    "cogniq_header"
+  ]
+}

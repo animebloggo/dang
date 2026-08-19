@@ -1,0 +1,60 @@
+{%- comment -%} Trust strip (5 compact stats under hero / buy box) {%- endcomment -%}
+{{ 'cogniq.css' | asset_url | stylesheet_tag }}
+
+<div class="strip" role="region" aria-label="Product highlights">
+  <div class="wrap">
+    {%- for block in section.blocks -%}
+      <div class="strip-item" {{ block.shopify_attributes }}>
+        <svg class="ic"><use href="#{{ block.settings.icon }}"/></svg>
+        <span><b>{{ block.settings.title | escape }}</b><small>{{ block.settings.subtitle | escape }}</small></span>
+      </div>
+    {%- endfor -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Cogniq trust strip",
+  "tag": "div",
+  "class": "cogniq-section",
+  "max_blocks": 5,
+  "settings": [],
+  "blocks": [
+    { "type": "item", "name": "Item", "settings": [
+      { "type": "select", "id": "icon", "label": "Icon", "default": "i-leaf", "options": [
+        {"value":"i-leaf","label":"Leaf"},
+        {"value":"i-flower","label":"Flower"},
+        {"value":"i-stone","label":"Stepping stone"},
+        {"value":"i-brush","label":"Paint brush"},
+        {"value":"i-palette","label":"Palette"},
+        {"value":"i-recycle","label":"Reusable"},
+        {"value":"i-gift","label":"Gift"},
+        {"value":"i-clock","label":"Clock"},
+        {"value":"i-sun","label":"Sun"},
+        {"value":"i-home","label":"Home"},
+        {"value":"i-heart","label":"Heart"},
+        {"value":"i-sparkle","label":"Sparkle"},
+        {"value":"i-truck","label":"Truck"},
+        {"value":"i-shield","label":"Shield"},
+        {"value":"i-checkc","label":"Check circle"},
+        {"value":"i-flask","label":"Flask"},
+        {"value":"i-flag","label":"Flag"},
+        {"value":"i-phone","label":"Phone"},
+        {"value":"i-star","label":"Star"},
+        {"value":"i-moon","label":"Moon"}
+      ] },
+      { "type": "text", "id": "title", "label": "Title", "default": "14 designs" },
+      { "type": "text", "id": "subtitle", "label": "Subtitle", "default": "one for every garden" }
+    ] }
+  ],
+  "presets": [
+    { "name": "Cogniq trust strip", "blocks": [
+      { "type": "item", "settings": { "icon": "i-palette", "title": "14 designs", "subtitle": "one for every garden" } },
+      { "type": "item", "settings": { "icon": "i-recycle", "title": "Reusable mold", "subtitle": "cast it again & again" } },
+      { "type": "item", "settings": { "icon": "i-stone", "title": "≈15 inches", "subtitle": "finished stone size" } },
+      { "type": "item", "settings": { "icon": "i-brush", "title": "Paint it yours", "subtitle": "beginner friendly" } },
+      { "type": "item", "settings": { "icon": "i-truck", "title": "Free shipping", "subtitle": "on every order" } }
+    ] }
+  ]
+}
+{% endschema %}

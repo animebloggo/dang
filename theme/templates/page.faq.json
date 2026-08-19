@@ -1,0 +1,54 @@
+{
+  "sections": {
+    "hero": {
+      "type": "cogniq-page-hero",
+      "settings": {
+        "show_crumb": true,
+        "crumb_label": "FAQ",
+        "eyebrow": "Common questions",
+        "title": "Frequently asked questions",
+        "intro": "<p>Everything people ask before their first pour — the mold, the concrete, delivery, and what happens if something isn't right.</p>",
+        "bg": "#EDF2EA"
+      }
+    },
+    "faq": {
+      "type": "cogniq-faq",
+      "blocks": {
+        "q1": { "type": "qa", "settings": { "q": "Do I need any special tools or skills?", "a": "<p>No. Mix your concrete, pour it into the mold, let it cure, and lift the mold away. The mold does the detailed work for you — this is a genuine beginner project.</p>" } },
+        "q2": { "type": "qa", "settings": { "q": "What do I fill the mold with?", "a": "<p>Standard concrete or cement mix from any hardware store works best for stones that live outdoors. Plaster and resin casting materials also work well for pieces you want to keep inside.</p>" } },
+        "q3": { "type": "qa", "settings": { "q": "How many stones can I make with one mold?", "a": "<p>It's designed to be reused. Rinse it out after each pour and cast again — one mold can produce a whole garden path over a season.</p>" } },
+        "q4": { "type": "qa", "settings": { "q": "How big is the finished stepping stone?", "a": "<p>Roughly 15 inches across, so it works as a real stepping stone in a garden path rather than a small ornament.</p>" } },
+        "q5": { "type": "qa", "settings": { "q": "Is concrete or paint included?", "a": "<p>No — the package contains the mold itself. You supply the concrete, paint and finishing supplies, which keeps the price down and lets you pick your own colours.</p>" } },
+        "q6": { "type": "qa", "settings": { "q": "How long does the concrete take to set?", "a": "<p>That depends on your mix, how thick you pour it, and the weather. Follow the guidance printed on your concrete bag and don't rush the release — a fully cured stone lifts out cleanly and keeps every bit of the relief detail.</p>" } },
+        "q7": { "type": "qa", "settings": { "q": "Can I choose more than one design?", "a": "<p>Yes. Each design is sold individually, and there's a complete set containing all fourteen if you want to lay a whole path of different creatures.</p>" } },
+        "q8": { "type": "qa", "settings": { "q": "How is my order delivered?", "a": "<p>Every parcel is tracked and shipping-insured from our warehouse to your door, and you'll receive tracking details as soon as it ships. If anything goes wrong in transit we cover it — you won't be out of pocket.</p>" } },
+        "q9": { "type": "qa", "settings": { "q": "Is checkout secure?", "a": "<p>Yes. Checkout runs over the same high-strength SSL encryption used by major financial institutions, and card details are handled by Shopify's payment processor — they never touch our servers.</p>" } },
+        "q10": { "type": "qa", "settings": { "q": "What if it arrives damaged, or I'm not happy with it?", "a": "<p>Contact us and we'll arrange a free replacement or a full refund. Our support team is available around the clock and a real person replies within 24 hours.</p>" } }
+      },
+      "block_order": ["q1", "q2", "q3", "q4", "q5", "q6", "q7", "q8", "q9", "q10"],
+      "settings": {
+        "anchor": "faq",
+        "kicker": "",
+        "heading": "Questions, answered.",
+        "open_first": true,
+        "call_line": "<p>Didn't find your answer? <strong>Message us</strong> — a real person replies within 24 hours.</p>"
+      }
+    },
+    "closer": {
+      "type": "cogniq-closer",
+      "settings": {
+        "tv_badge": "",
+        "kicker": "Garden Art Molds",
+        "heading": "Ready to make your first one?",
+        "body": "Fourteen designs. One reusable mold. An afternoon's work you'll walk past every single day.",
+        "cta1_label": "Shop the designs",
+        "cta1_link": "shopify://products/garden-art-stepping-stone-mold",
+        "cta1_phone": false,
+        "cta2_label": "See how it works",
+        "cta2_link": "shopify://pages/how-it-works",
+        "small": "Free shipping on every order · tracked & insured delivery · free replacement or full refund"
+      }
+    }
+  },
+  "order": ["hero", "faq", "closer"]
+}

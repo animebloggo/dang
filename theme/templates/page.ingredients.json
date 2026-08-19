@@ -1,0 +1,60 @@
+{
+  "sections": {
+    "hero": {
+      "type": "cogniq-page-hero",
+      "settings": {
+        "show_crumb": true,
+        "crumb_label": "What's Included",
+        "eyebrow": "The details",
+        "title": "What's in the box",
+        "intro": "<p>One flexible, reusable mold — plus exactly what you'll need to supply yourself. No surprises after checkout.</p>",
+        "bg": "#EDF2EA"
+      }
+    },
+    "specs": {
+      "type": "cogniq-ingredients",
+      "blocks": {
+        "i1": { "type": "ingredient", "settings": { "icon": "i-stone", "dose": "≈15 in", "title": "Finished size", "form": "about 38 cm across", "text": "Big enough to be a genuine stepping stone in a garden path, not just an ornament sitting in a flower bed." } },
+        "i2": { "type": "ingredient", "settings": { "icon": "i-recycle", "dose": "Reusable", "title": "The mold", "form": "flexible moulded plastic", "text": "It flexes to release the finished casting cleanly, then rinses out and goes straight back into service for the next pour." } },
+        "i3": { "type": "ingredient", "settings": { "icon": "i-flask", "dose": "4 options", "title": "Works with", "form": "concrete · cement · plaster · resin", "text": "Standard hardware-store concrete is all you need outdoors. Plaster and resin work well for pieces you want to keep inside." } },
+        "i4": { "type": "ingredient", "settings": { "icon": "i-brush", "dose": "Beginner", "title": "Skill level", "form": "no special tools required", "text": "Mix, pour, wait, lift. If you have ever filled a cake tin, you already know the technique this needs." } },
+        "i5": { "type": "ingredient", "settings": { "icon": "i-palette", "dose": "14", "title": "Designs", "form": "cardinal, bee, owl, fox, gnome & more", "text": "Pick a single design, or take the complete set and lay a whole path of different creatures down the garden." } },
+        "i6": { "type": "ingredient", "settings": { "icon": "i-gift", "dose": "1 mold", "title": "In the box", "form": "concrete & paint not included", "text": "One garden art mold. You supply the concrete mix and the colours, which keeps the price down and the result yours." } }
+      },
+      "block_order": ["i1", "i2", "i3", "i4", "i5", "i6"],
+      "settings": {
+        "anchor": "specs",
+        "kicker": "",
+        "heading": "Everything worth knowing before you pour.",
+        "lede": "<p>The package contains the mold itself. Everything else is standard hardware-store material, so you can choose your own mix and your own colours.</p>",
+        "foot": "One mold is included. Concrete, paint and finishing supplies are not."
+      }
+    },
+    "supply": {
+      "type": "cogniq-prose",
+      "settings": {
+        "eyebrow": "Your shopping list",
+        "heading": "What you'll need to pick up",
+        "body": "<p>None of this is specialist equipment — a single trip to any hardware store covers the lot, and most of it will do many stones.</p><ul><li><strong>Concrete or cement mix</strong> — a general-purpose bag is fine. One bag will usually make several stones.</li><li><strong>A bucket and something to stir with</strong> — an old trowel or a length of timber does the job.</li><li><strong>Release agent</strong> (optional) — cooking oil spray works if you don't want to buy anything special.</li><li><strong>Outdoor or acrylic paint</strong> — this is where the stone becomes yours, so it's worth having a few colours.</li><li><strong>Concrete sealer</strong> (optional) — keeps your paint looking new through sun and rain.</li></ul><h3>How much concrete per stone?</h3><p>It depends how deep you pour, but a standard bag of ready-mix will typically give you several 15-inch stones. If you're laying a full path, buy the larger bag — it's cheaper per stone and you'll use it.</p>",
+        "note": "<p><strong>Making it a gift?</strong> A mold, a small bag of mix and a set of paints wrap up into a present that lasts a lot longer than the afternoon it takes to use.</p>",
+        "bg": "#FFFFFF"
+      }
+    },
+    "closer": {
+      "type": "cogniq-closer",
+      "settings": {
+        "tv_badge": "",
+        "kicker": "Garden Art Molds",
+        "heading": "Pick your design and get started.",
+        "body": "Fourteen designs. One reusable mold. An afternoon's work you'll walk past every single day.",
+        "cta1_label": "Shop the designs",
+        "cta1_link": "shopify://products/garden-art-stepping-stone-mold",
+        "cta1_phone": false,
+        "cta2_label": "See how it works",
+        "cta2_link": "shopify://pages/how-it-works",
+        "small": "Free shipping on every order · tracked & insured delivery · free replacement or full refund"
+      }
+    }
+  },
+  "order": ["hero", "specs", "supply", "closer"]
+}

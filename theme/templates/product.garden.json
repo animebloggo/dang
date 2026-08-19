@@ -1,0 +1,338 @@
+{
+  "sections": {
+    "buybox": {
+      "type": "cogniq-buy-box",
+      "blocks": {
+        "perk1": { "type": "perk", "settings": { "text": "Free shipping on every order" } },
+        "perk2": { "type": "perk", "settings": { "text": "Reusable — cast as many stones as you like" } },
+        "perk3": { "type": "perk", "settings": { "text": "Works with concrete, cement, plaster or resin" } },
+        "perk4": { "type": "perk", "settings": { "text": "Tracked and shipping-insured delivery" } }
+      },
+      "block_order": ["perk1", "perk2", "perk3", "perk4"],
+      "settings": {
+        "kicker": "Reusable garden art mold · 14 designs",
+        "subtitle": "<p>Pour concrete, let it set, lift the mold away — and you've made a stepping stone with real relief detail. Paint it your way, then cast the next one.</p>",
+        "rating_text": "4.8 · 2,100+ happy gardeners",
+        "quote": "<p>\"One mold, a bag of concrete and an afternoon. That's the whole project.\"</p>",
+        "quote_by": "",
+        "picker_label": "Choose your design",
+        "swatch_threshold": 6,
+        "set_match": "Set",
+        "set_title": "Complete Garden Set — all 14 designs",
+        "set_note": "Every design in one box. Enough to lay a whole path.",
+        "tv_offer_enable": true,
+        "tv_offer_tag": "Limited time",
+        "tv_offer_title": "Garden Season Sale — 43% off",
+        "tv_offer_sub": "Discount already applied below. Free shipping on every order.",
+        "show_subscribe": false,
+        "sub_note": "",
+        "cta_label": "Add to cart",
+        "guarantee_line": "<p>Free replacement or a full refund if you're not happy.</p>",
+        "phone_lead": "Prefer to order by phone?",
+        "phone": "1-269-748-0209",
+        "phone_hours": "Mon–Fri, 9am–6pm ET",
+        "callback_link": "",
+        "maker_name": "",
+        "maker_line": "",
+        "maker_link": "",
+        "show_sticky": true
+      }
+    },
+    "specs": {
+      "type": "cogniq-ingredients",
+      "blocks": {
+        "i1": {
+          "type": "ingredient",
+          "settings": {
+            "icon": "i-stone",
+            "dose": "≈15 in",
+            "title": "Finished size",
+            "form": "about 38 cm across",
+            "text": "Big enough to be a genuine stepping stone in a garden path, not just an ornament sitting in a flower bed."
+          }
+        },
+        "i2": {
+          "type": "ingredient",
+          "settings": {
+            "icon": "i-recycle",
+            "dose": "Reusable",
+            "title": "The mold",
+            "form": "flexible moulded plastic",
+            "text": "It flexes to release the finished casting cleanly, then rinses out and goes straight back into service for the next pour."
+          }
+        },
+        "i3": {
+          "type": "ingredient",
+          "settings": {
+            "icon": "i-flask",
+            "dose": "4 options",
+            "title": "Works with",
+            "form": "concrete · cement · plaster · resin",
+            "text": "Standard hardware-store concrete is all you need outdoors. Plaster and resin work well for pieces you want to keep inside."
+          }
+        },
+        "i4": {
+          "type": "ingredient",
+          "settings": {
+            "icon": "i-brush",
+            "dose": "Beginner",
+            "title": "Skill level",
+            "form": "no special tools required",
+            "text": "Mix, pour, wait, lift. If you have ever filled a cake tin, you already know the technique this needs."
+          }
+        },
+        "i5": {
+          "type": "ingredient",
+          "settings": {
+            "icon": "i-palette",
+            "dose": "14",
+            "title": "Designs",
+            "form": "cardinal, bee, owl, fox, gnome & more",
+            "text": "Pick a single design, or take the complete set and lay a whole path of different creatures down the garden."
+          }
+        },
+        "i6": {
+          "type": "ingredient",
+          "settings": {
+            "icon": "i-gift",
+            "dose": "1 mold",
+            "title": "In the box",
+            "form": "concrete & paint not included",
+            "text": "One garden art mold. You supply the concrete mix and the colours, which keeps the price down and the result yours."
+          }
+        }
+      },
+      "block_order": ["i1", "i2", "i3", "i4", "i5", "i6"],
+      "settings": {
+        "anchor": "specs",
+        "kicker": "The details",
+        "heading": "Everything worth knowing before you pour.",
+        "lede": "<p>One flexible mold, built to be used over and over. Here is exactly what arrives — and what you supply yourself.</p>",
+        "foot": "One mold is included. Concrete, paint and finishing supplies are not, so you can choose your own mix and your own colours."
+      }
+    },
+    "steps": {
+      "type": "cogniq-timeline",
+      "blocks": {
+        "t1": {
+          "type": "stage",
+          "settings": {
+            "when": "Step 1",
+            "title": "Prepare the mold",
+            "text": "Set the mold down on a flat, level surface and apply a release agent if you are using one."
+          }
+        },
+        "t2": {
+          "type": "stage",
+          "settings": {
+            "when": "Step 2",
+            "title": "Pour the concrete",
+            "text": "Mix and pour carefully, working the mix down into every part of the relief so the detail comes out crisp."
+          }
+        },
+        "t3": {
+          "type": "stage",
+          "settings": {
+            "when": "Step 3",
+            "title": "Let it cure",
+            "text": "Leave the piece to harden completely before you touch it. Curing time depends on your mix and the weather."
+          }
+        },
+        "t4": {
+          "type": "stage",
+          "settings": {
+            "when": "Step 4",
+            "title": "Release and paint",
+            "text": "Flex the mold away to reveal the design, then paint it however you like — bright florals, natural stone, or weathered vintage."
+          }
+        }
+      },
+      "block_order": ["t1", "t2", "t3", "t4"],
+      "settings": {
+        "kicker": "How to make yours",
+        "heading": "Four steps from wet concrete to finished garden art.",
+        "note": "<p>Cure times vary with your concrete mix, the thickness of the pour and the weather — follow the guidance on your concrete bag. Rinse the mold afterwards and it is ready for the next one.</p>"
+      }
+    },
+    "reviews": {
+      "type": "cogniq-reviews",
+      "blocks": {
+        "r1": {
+          "type": "review",
+          "settings": {
+            "source": "shopify",
+            "quote": "\"Made four of these for the path to my greenhouse. The detail on the cardinal is far sharper than I expected from a mold at this price.\"",
+            "initials": "MK",
+            "who": "Margaret K.",
+            "meta": "Verified buyer · Cardinal"
+          }
+        },
+        "r2": {
+          "type": "review",
+          "settings": {
+            "source": "trustpilot",
+            "quote": "\"I've cast eleven stones off one mold so far and it's still perfect. Best value garden purchase I've made in years.\"",
+            "initials": "RT",
+            "who": "Robert T.",
+            "meta": "Verified buyer · Complete set"
+          }
+        },
+        "r3": {
+          "type": "review",
+          "settings": {
+            "source": "inperson",
+            "quote": "\"Did this with my grandkids on a Saturday. They painted theirs, I painted mine, and now the whole back path belongs to us.\"",
+            "initials": "DS",
+            "who": "Diane S.",
+            "meta": "Verified buyer · Bee"
+          }
+        },
+        "r4": {
+          "type": "review",
+          "settings": {
+            "source": "shopify",
+            "quote": "\"Bought the complete set and laid a different animal every metre down the side of the house. Neighbours keep asking where I got them.\"",
+            "initials": "JW",
+            "who": "James W.",
+            "meta": "Verified buyer · Complete set"
+          }
+        },
+        "r5": {
+          "type": "review",
+          "settings": {
+            "source": "inperson",
+            "quote": "\"Concrete is messy and I am not remotely crafty, but this genuinely was pour and wait. The mold peeled away without breaking anything.\"",
+            "initials": "EP",
+            "who": "Ellen P.",
+            "meta": "Verified buyer · Sunflower"
+          }
+        },
+        "r6": {
+          "type": "review",
+          "settings": {
+            "source": "trustpilot",
+            "quote": "\"Arrived quicker than expected and the mold is noticeably thicker than the cheap ones I've tried before. Still going after a full summer.\"",
+            "initials": "CB",
+            "who": "Carol B.",
+            "meta": "Verified buyer · Owl Haven"
+          }
+        }
+      },
+      "block_order": ["r1", "r2", "r3", "r4", "r5", "r6"],
+      "settings": {
+        "anchor": "reviews",
+        "kicker": "Customer reviews",
+        "heading": "Paths, patios and porches — in their words.",
+        "score": "4.8",
+        "count_text": "2,100+ reviews",
+        "sources_text": "Reviews collected via Shopify, Trustpilot & customer interviews",
+        "note": "Sample reviews shown for design purposes — replace with real verified reviews before launch. Testimonials reflect individual experiences."
+      }
+    },
+    "guarantee": {
+      "type": "cogniq-guarantee",
+      "blocks": {
+        "g1": { "type": "point", "settings": { "text": "Free replacement or a full refund — your choice" } },
+        "g2": { "type": "point", "settings": { "text": "A real person replies within 24 hours" } },
+        "g3": { "type": "point", "settings": { "text": "Every parcel is tracked and shipping-insured" } }
+      },
+      "block_order": ["g1", "g2", "g3"],
+      "settings": {
+        "seal_top": "100%",
+        "seal_mid1": "Risk",
+        "seal_mid2": "Free",
+        "seal_bottom": "GUARANTEE",
+        "kicker": "Zero-risk promise",
+        "heading": "Love it, or we make it right.",
+        "body": "If your mold arrives damaged, or you're simply not happy with it, contact us and we'll arrange a free replacement or a full refund. No excuses and no complicated forms."
+      }
+    },
+    "faq": {
+      "type": "cogniq-faq",
+      "blocks": {
+        "q1": {
+          "type": "qa",
+          "settings": {
+            "q": "Do I need any special tools or skills?",
+            "a": "<p>No. Mix your concrete, pour it into the mold, let it cure, and lift the mold away. The mold does the detailed work for you — this is a genuine beginner project.</p>"
+          }
+        },
+        "q2": {
+          "type": "qa",
+          "settings": {
+            "q": "What do I fill the mold with?",
+            "a": "<p>Standard concrete or cement mix from any hardware store works best for stones that live outdoors. Plaster and resin casting materials also work well if you're making a piece to keep inside.</p>"
+          }
+        },
+        "q3": {
+          "type": "qa",
+          "settings": {
+            "q": "How many stones can I make with one mold?",
+            "a": "<p>It's designed to be reused. Rinse it out after each pour and cast again — one mold can produce a whole garden path over a season.</p>"
+          }
+        },
+        "q4": {
+          "type": "qa",
+          "settings": {
+            "q": "How big is the finished stepping stone?",
+            "a": "<p>Roughly 15 inches across, so it works as a real stepping stone in a garden path rather than a small ornament.</p>"
+          }
+        },
+        "q5": {
+          "type": "qa",
+          "settings": {
+            "q": "Is concrete or paint included?",
+            "a": "<p>No — the package contains the mold itself. You supply the concrete, paint and finishing supplies, which keeps the price down and lets you pick your own colours.</p>"
+          }
+        },
+        "q6": {
+          "type": "qa",
+          "settings": {
+            "q": "What if it arrives damaged, or I'm not happy with it?",
+            "a": "<p>Contact us and we'll arrange a free replacement or a full refund. Our support team is available around the clock and a real person replies within 24 hours.</p>"
+          }
+        }
+      },
+      "block_order": ["q1", "q2", "q3", "q4", "q5", "q6"],
+      "settings": {
+        "anchor": "faq",
+        "kicker": "Common questions",
+        "heading": "Everything people ask before their first pour.",
+        "open_first": true,
+        "call_line": "<p>Still deciding? <strong>Message us</strong> — a real person replies within 24 hours.</p>"
+      }
+    },
+    "closer": {
+      "type": "cogniq-closer",
+      "settings": {
+        "tv_badge": "",
+        "kicker": "Garden Art Molds",
+        "heading": "Make the prettiest path on the street.",
+        "body": "Fourteen designs. One reusable mold. An afternoon's work you'll walk past every single day.",
+        "cta1_label": "Choose your design",
+        "cta1_link": "#buy",
+        "cta1_phone": false,
+        "cta2_label": "See how it works",
+        "cta2_link": "shopify://pages/how-it-works",
+        "small": "Free shipping on every order · tracked & insured delivery · free replacement or full refund"
+      }
+    },
+    "help": {
+      "type": "cogniq-help",
+      "blocks": {
+        "l1": { "type": "link", "settings": { "icon": "track", "label": "Track my order", "note": "See your order status", "url": "/pages/track-my-order" } },
+        "l2": { "type": "link", "settings": { "icon": "return", "label": "Refunds & returns", "note": "Free replacement or full refund", "url": "/pages/refund-returns" } },
+        "l3": { "type": "link", "settings": { "icon": "message", "label": "Message us", "note": "A real person replies within 24 hours", "url": "/pages/contact" } }
+      },
+      "block_order": ["l1", "l2", "l3"],
+      "settings": {
+        "enable": true,
+        "button_label": "Help",
+        "heading": "Need a hand?",
+        "subheading": "We're here to help",
+        "foot_note": "Free shipping · risk-free guarantee"
+      }
+    }
+  },
+  "order": ["buybox", "specs", "steps", "reviews", "guarantee", "faq", "closer", "help"]
+}

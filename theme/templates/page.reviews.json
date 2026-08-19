@@ -1,0 +1,70 @@
+{
+  "sections": {
+    "hero": {
+      "type": "cogniq-page-hero",
+      "settings": {
+        "show_crumb": true,
+        "crumb_label": "Reviews",
+        "eyebrow": "Customer reviews",
+        "title": "Paths, patios and porches",
+        "intro": "<p>What people have made with their molds — and what they thought of the process.</p>",
+        "bg": "#EDF2EA"
+      }
+    },
+    "reviews": {
+      "type": "cogniq-reviews",
+      "blocks": {
+        "r1": { "type": "review", "settings": { "source": "shopify", "quote": "\"Made four of these for the path to my greenhouse. The detail on the cardinal is far sharper than I expected from a mold at this price.\"", "initials": "MK", "who": "Margaret K.", "meta": "Verified buyer · Cardinal" } },
+        "r2": { "type": "review", "settings": { "source": "trustpilot", "quote": "\"I've cast eleven stones off one mold so far and it's still perfect. Best value garden purchase I've made in years.\"", "initials": "RT", "who": "Robert T.", "meta": "Verified buyer · Complete set" } },
+        "r3": { "type": "review", "settings": { "source": "inperson", "quote": "\"Did this with my grandkids on a Saturday. They painted theirs, I painted mine, and now the whole back path belongs to us.\"", "initials": "DS", "who": "Diane S.", "meta": "Verified buyer · Bee" } },
+        "r4": { "type": "review", "settings": { "source": "shopify", "quote": "\"Bought the complete set and laid a different animal every metre down the side of the house. Neighbours keep asking where I got them.\"", "initials": "JW", "who": "James W.", "meta": "Verified buyer · Complete set" } },
+        "r5": { "type": "review", "settings": { "source": "inperson", "quote": "\"Concrete is messy and I am not remotely crafty, but this genuinely was pour and wait. The mold peeled away without breaking anything.\"", "initials": "EP", "who": "Ellen P.", "meta": "Verified buyer · Sunflower" } },
+        "r6": { "type": "review", "settings": { "source": "trustpilot", "quote": "\"Arrived quicker than expected and the mold is noticeably thicker than the cheap ones I've tried before. Still going after a full summer.\"", "initials": "CB", "who": "Carol B.", "meta": "Verified buyer · Owl Haven" } }
+      },
+      "block_order": ["r1", "r2", "r3", "r4", "r5", "r6"],
+      "settings": {
+        "anchor": "reviews",
+        "kicker": "",
+        "heading": "In their words.",
+        "score": "4.8",
+        "count_text": "2,100+ reviews",
+        "sources_text": "Reviews collected via Shopify, Trustpilot & customer interviews",
+        "note": "Sample reviews shown for design purposes — replace with real verified reviews before launch. Testimonials reflect individual experiences."
+      }
+    },
+    "guarantee": {
+      "type": "cogniq-guarantee",
+      "blocks": {
+        "g1": { "type": "point", "settings": { "text": "Free replacement or a full refund — your choice" } },
+        "g2": { "type": "point", "settings": { "text": "A real person replies within 24 hours" } },
+        "g3": { "type": "point", "settings": { "text": "Every parcel is tracked and shipping-insured" } }
+      },
+      "block_order": ["g1", "g2", "g3"],
+      "settings": {
+        "seal_top": "100%",
+        "seal_mid1": "Risk",
+        "seal_mid2": "Free",
+        "seal_bottom": "GUARANTEE",
+        "kicker": "Zero-risk promise",
+        "heading": "Love it, or we make it right.",
+        "body": "If your mold arrives damaged, or you're simply not happy with it, contact us and we'll arrange a free replacement or a full refund. No excuses and no complicated forms."
+      }
+    },
+    "closer": {
+      "type": "cogniq-closer",
+      "settings": {
+        "tv_badge": "",
+        "kicker": "Garden Art Molds",
+        "heading": "Make the prettiest path on the street.",
+        "body": "Fourteen designs. One reusable mold. An afternoon's work you'll walk past every single day.",
+        "cta1_label": "Shop the designs",
+        "cta1_link": "shopify://products/garden-art-stepping-stone-mold",
+        "cta1_phone": false,
+        "cta2_label": "See how it works",
+        "cta2_link": "shopify://pages/how-it-works",
+        "small": "Free shipping on every order · tracked & insured delivery · free replacement or full refund"
+      }
+    }
+  },
+  "order": ["hero", "reviews", "guarantee", "closer"]
+}
